@@ -6,6 +6,7 @@ import { crearEjercicio } from './actions'
 
 // ------------------------------------------------------------------ navegación
 export type Vista =
+  | { v: 'guiaPlan'; id: string }
   | { v: 'hoy' } | { v: 'calendario' } | { v: 'planes' } | { v: 'ejercicios' } | { v: 'progreso' }
   | { v: 'wellness'; diaId: number | null }
   | { v: 'sesion' } | { v: 'cerrar' }

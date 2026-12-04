@@ -6,7 +6,7 @@ import { fijarUnidad, mantenerPantalla } from './lib'
 import { TodayScreen, WellnessScreen } from './screens/Today'
 import { CerrarScreen, SessionScreen } from './screens/Session'
 import { ActivityScreen, CalendarScreen, SessionDetailScreen } from './screens/Calendar'
-import { ImportScreen, PlanDayScreen, PlanScreen, PlansScreen } from './screens/Plans'
+import { GuideScreen, ImportScreen, PlanDayScreen, PlanScreen, PlansScreen } from './screens/Plans'
 import { ExerciseFormScreen, ExerciseScreen, ExercisesScreen } from './screens/Exercises'
 import { SettingsScreen } from './screens/More'
 import { ProgressScreen } from './screens/Progress'
@@ -81,6 +81,7 @@ export default function App() {
   fijarUnidad(settings.unidad)   // antes de dibujar: todas las pantallas muestran los pesos en esta unidad
   const pantalla = useCallback(() => {
     switch (vista.v) {
+      case 'guiaPlan': return <GuideScreen id={vista.id} />
       case 'hoy': return <TodayScreen settings={settings} />
       case 'calendario': return <CalendarScreen />
       case 'planes': return <PlansScreen />

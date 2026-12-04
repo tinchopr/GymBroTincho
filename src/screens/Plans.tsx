@@ -7,6 +7,7 @@ import { activarPlan, borrarPlan, duplicarDia, reordenarDias } from '../actions'
 import { EJEMPLO_PLAN, exportarPlan, guardarPlan, leerPlan, pedidoParaIA, type ImpPlan, type Resolucion } from '../plan'
 import intermedio3Dias from '../plan-templates/intermedio-3-dias-v1.json'
 import abdominales from '../plan-templates/abdominales-intermedio.json'
+import guias from '../plan-guides/catalogo.json'
 
 const PLANTILLAS = [
   { id: 'intermedio-3-dias-v1', nombre: 'Intermedio · 3 días V1', descripcion: 'Tres rutinas de cuerpo completo que rotan en orden A, B y C.', plan: intermedio3Dias },
@@ -44,16 +45,38 @@ export function PlansScreen() {
           <button className="btn grow" onClick={() => void crear()}>Crear plan</button>
         </div>
         <h2>Catálogo de planes</h2>
-        {PLANTILLAS.map((p) => (
-          <button key={p.id} className="card" onClick={() => nav.ir({ v: 'importar', plantilla: p.id })}>
+        {guias.map((p) => (
+          <button key={p.id} className="card" onClick={() => nav.ir({ v: 'guiaPlan', id: p.id })}>
             <h3>{p.nombre}</h3>
-            <div className="small muted" style={{ marginTop: 4 }}>{p.descripcion}</div>
-            <div className="xsmall muted" style={{ marginTop: 4 }}>Revisá los ejercicios antes de agregarlo a tus planes.</div>
+            <div className="small muted" style={{ marginTop: 4 }}>Consultar rutina{p.secciones.some((s) => s.tipo === 'calentamiento') ? ', calentamiento' : ''}{p.secciones.some((s) => s.tipo === 'alternativas') ? ' y alternativas' : ''}.</div>
           </button>
         ))}
       </div>
     </>
   )
+}
+
+export function GuideScreen({ id }: { id: string }) {
+  const nav = useNav()
+  const guia = guias.find((g) => g.id === id)
+  const plantilla = PLANTILLAS.find((p) => p.id === id)
+  const [tipo, setTipo] = useState('rutina')
+  if (!guia) return <><TopBar titulo="Guía" atras /><div className="empty">No se encontró esta guía.</div></>
+  return <>
+    <TopBar titulo={guia.nombre} atras />
+    <div className="main sin-tabs">
+      {plantilla && <button className="btn primary block" onClick={() => nav.ir({ v: 'importar', plantilla: id })}>Agregar a mis planes</button>}
+      {!plantilla && <div className="banner">Disponible para consultar. La importación al registro de entrenamiento todavía está pendiente.</div>}
+      <div className="row" style={{ margin: '16px 0', flexWrap: 'wrap' }}>
+        {(['rutina', 'calentamiento', 'alternativas'] as const).filter((t) => guia.secciones.some((s) => s.tipo === t)).map((t) =>
+          <button key={t} className={`chip${tipo === t ? ' on' : ''}`} aria-pressed={tipo === t} onClick={() => setTipo(t)}>{t === 'rutina' ? 'Rutina' : t === 'calentamiento' ? 'Calentamiento' : 'Alternativas'}</button>)}
+      </div>
+      {guia.secciones.filter((s) => s.tipo === tipo).map((s, i) => <details className="card" key={i} open>
+        <summary className="bold">{s.titulo}</summary>
+        <div style={{ overflowX: 'auto', marginTop: 12 }}><pre style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{s.texto}</pre></div>
+      </details>)}
+    </div>
+  </>
 }
 
 // ------------------------------------------------------------------ detalle de plan
