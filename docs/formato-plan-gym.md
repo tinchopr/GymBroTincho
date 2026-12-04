@@ -58,7 +58,12 @@ El catálogo incluye 17 plantillas importables. Cada archivo de `src/plan-templa
 `plan.guia_id`, un identificador opcional que vincula la plantilla con las secciones de rutina,
 calentamiento y alternativas de `src/plan-guides/catalogo.json`. Se conserva al importar y exportar.
 La guía se abre desde el detalle del plan y durante una sesión; volver mantiene la sesión en curso.
-Para reemplazar un ejercicio, se consulta la alternativa y se usa «Cambiar ejercicio» en la sesión.
+Para reemplazar un ejercicio, «Cambiar ejercicio» abre primero «Exercise Comparables», con las
+alternativas explícitas de ese ejercicio en la guía del plan. «Todos los ejercicios» mantiene el
+catálogo agrupado por categorías. Esto también se aplica al editor de días. Las alternativas
+están en `src/plan-guides/comparables.json`; no se infieren por grupo muscular. Si una alternativa
+no existe en el catálogo, se agrega al elegirla. Un reemplazo durante la sesión conserva las series
+y no modifica el plan.
 
 Los campos numéricos de una serie arrancan en el mínimo del rango indicado; el rango completo,
 el trabajo por lado, los descansos y las indicaciones se conservan en `notas`. Las prescripciones

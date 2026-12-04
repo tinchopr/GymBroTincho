@@ -104,7 +104,7 @@ export function GuideScreen({ id }: { id: string }) {
         {(['rutina', 'calentamiento', 'alternativas'] as const).filter((t) => guia.secciones.some((s) => s.tipo === t)).map((t) =>
           <button key={t} className={`chip${tipo === t ? ' on' : ''}`} aria-pressed={tipo === t} onClick={() => setTipo(t)}>{t === 'rutina' ? 'Rutina' : t === 'calentamiento' ? 'Calentamiento' : 'Alternativas'}</button>)}
       </div>
-      {tipo === 'alternativas' && <div className="banner">Buscá el ejercicio en la tabla. Para usar una alternativa durante el entrenamiento, volvé a la sesión y tocá «Cambiar ejercicio».</div>}
+      {tipo === 'alternativas' && <div className="banner">En «Cambiar ejercicio», la categoría «Exercise Comparables» muestra las alternativas del ejercicio. «Todos los ejercicios» abre el catálogo completo con sus categorías.</div>}
       {guia.secciones.filter((s) => s.tipo === tipo).map((s, i) => <details className="card" key={i} open>
         <summary className="bold">{s.titulo}</summary>
         <div style={{ overflowX: 'auto', marginTop: 12 }}><pre style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{s.texto}</pre></div>
@@ -237,6 +237,11 @@ export function PlanDayScreen({ id }: { id: number }) {
   const nav = useNav()
   const { confirmar, elegir } = useDialogos()
   const dia = useLiveQuery(() => db.planDays.get(id), [id])
+  const guiaCambio = useLiveQuery(async () => {
+    if (!dia) return undefined
+    const plan = await db.plans.get(dia.plan_id)
+    return plan?.guia_id ?? guias.find((g) => g.nombre === plan?.nombre)?.id
+  }, [dia?.plan_id])
   const ejercicios = useLiveQuery(() => db.exercises.toArray(), [])
   const [picker, setPicker] = useState<{ b: number; e: number | null } | null>(null)
   // Los cambios quedan en un borrador hasta tocar "Guardar". Van en refs para que guardar lea siempre lo último,
@@ -396,6 +401,7 @@ export function PlanDayScreen({ id }: { id: number }) {
       )}
       {picker && (
         <Picker multi={picker.e == null} titulo={picker.e == null ? `Agregar al bloque ${bloques[picker.b]?.orden}` : 'Cambiar ejercicio'}
+          comparar={picker.e == null ? undefined : mapa.get(bloques[picker.b].ejercicios[picker.e].exercise_id)} guiaId={guiaCambio}
           onCerrar={() => setPicker(null)} onElegir={elegido} />
       )}
     </>

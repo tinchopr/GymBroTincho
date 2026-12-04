@@ -172,6 +172,11 @@ const aNum = (v: string): number | null => { const n = Number(v.replace(',', '.'
 export function Tarjeta(props: { item: Item; sesion: Session; porEjercicio: boolean; onMarcar: () => void; editando?: boolean }) {
   const { item, sesion, porEjercicio, onMarcar, editando = false } = props
   const { ex, sets } = item
+  const guiaCambio = useLiveQuery(async () => {
+    if (sesion.plan_id == null) return undefined
+    const plan = await db.plans.get(sesion.plan_id)
+    return plan?.guia_id ?? guias.find((g) => g.nombre === plan?.nombre)?.id
+  }, [sesion.plan_id])
   const { confirmar } = useDialogos()
   const [previo, setPrevio] = useState<{ fecha: string; txt: string } | null>(null)
   const [hoja, setHoja] = useState<'historial' | 'media' | 'cambiar' | null>(null)
@@ -248,6 +253,7 @@ export function Tarjeta(props: { item: Item; sesion: Session; porEjercicio: bool
       )}
       {hoja === 'cambiar' && (
         <Picker titulo={`Reemplazar ${ex.nombre}`} onCerrar={() => setHoja(null)}
+          comparar={ex} guiaId={guiaCambio}
           onElegir={(nuevo) => { void db.setLogs.bulkUpdate(sets.map((s) => ({ key: s.id!, changes: { exercise_id: nuevo.id! } }))) }} />
       )}
     </div>

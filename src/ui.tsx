@@ -1,8 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db, type Exercise } from './db'
-import { agruparPorCategoria, buscar, categoria, etiqueta, fmtFecha, historicoEjercicio, numES, plural, resumenSets, type SesionDeEjercicio } from './lib'
+import { agruparPorCategoria, buscar, categoria, etiqueta, fmtFecha, historicoEjercicio, norm, numES, plural, resumenSets, type SesionDeEjercicio } from './lib'
 import { crearEjercicio } from './actions'
+import { comparablesPara } from './comparables'
 
 // ------------------------------------------------------------------ navegación
 export type Vista =
@@ -373,8 +374,13 @@ export function Catalogo(props: { onElegir: (e: Exercise) => void; marca?: (e: E
 }
 
 /** Selector de ejercicios del catálogo, con alta rápida si no existe. */
-export function Picker(props: { titulo: string; onElegir: (e: Exercise) => void; onCerrar: () => void; multi?: boolean; sinCrear?: boolean }) {
+export function Picker(props: { titulo: string; onElegir: (e: Exercise) => void; onCerrar: () => void; multi?: boolean; sinCrear?: boolean; comparar?: Exercise; guiaId?: string }) {
   const [marcados, setMarcados] = useState<number[]>([])
+  const [categoria, setCategoria] = useState<'comparables' | 'todos'>('comparables')
+  const [creando, setCreando] = useState(false)
+  const ejercicios = useLiveQuery(() => db.exercises.toArray(), [])
+  const { avisar } = useDialogos()
+  const alternativas = props.comparar ? comparablesPara(props.comparar, props.guiaId) : []
   const elegir = (e: Exercise) => {
     props.onElegir(e)
     if (props.multi) setMarcados((m) => [...m, e.id!]); else props.onCerrar()
@@ -384,11 +390,40 @@ export function Picker(props: { titulo: string; onElegir: (e: Exercise) => void;
     const e = await db.exercises.get(id)
     if (e) elegir(e)
   }
+  const elegirComparable = async (nombre: string, existente?: Exercise) => {
+    if (creando) return
+    setCreando(true)
+    try {
+      if (existente) elegir(existente)
+      else {
+        const id = await crearEjercicio({ nombre, grupo: props.comparar?.grupo })
+        const nuevo = await db.exercises.get(id)
+        if (nuevo) elegir(nuevo)
+      }
+    } catch { avisar('No se pudo elegir la alternativa. Probá de nuevo.') }
+    finally { setCreando(false) }
+  }
   return (
     <Sheet titulo={props.titulo} onCerrar={props.onCerrar} full
       accion={props.multi ? <button className="btn primary sm" onClick={props.onCerrar}>Listo{marcados.length ? ` · ${marcados.length}` : ''}</button> : undefined}>
-      <Catalogo pegajoso onElegir={elegir} onCrear={props.sinCrear ? undefined : (n) => void crear(n)}
-        marca={(e) => (marcados.includes(e.id!) ? <span className="pill pri">agregado</span> : null)} />
+      {props.comparar && <div className="row" style={{ marginBottom: 14, flexWrap: 'wrap' }}>
+        <button className={`chip${categoria === 'comparables' ? ' on' : ''}`} aria-pressed={categoria === 'comparables'} onClick={() => setCategoria('comparables')}>Exercise Comparables</button>
+        <button className={`chip${categoria === 'todos' ? ' on' : ''}`} aria-pressed={categoria === 'todos'} onClick={() => setCategoria('todos')}>Todos los ejercicios</button>
+      </div>}
+      {props.comparar && categoria === 'comparables' ? <>
+        <p className="small muted">Alternativas para {props.comparar.nombre}.</p>
+        {!alternativas.length && <div className="empty">Este ejercicio no tiene alternativas definidas. Podés buscar en «Todos los ejercicios».</div>}
+        {ejercicios === undefined ? <div className="empty">Cargando…</div> : <div className="list">
+          {alternativas.map((nombre) => {
+            const clave = norm(nombre)
+            const existente = ejercicios.find((e) => [e.nombre, e.slug, ...(e.alias ?? [])].some((n) => norm(n) === clave))
+            return <button key={nombre} className="item" disabled={creando || existente?.archivo || (!existente && props.sinCrear)} onClick={() => void elegirComparable(nombre, existente)}>
+              <span>{existente?.nombre ?? nombre}{existente?.archivo && <span className="small muted"> · Archivado</span>}</span>
+            </button>
+          })}
+        </div>}
+      </> : <Catalogo pegajoso onElegir={elegir} onCrear={props.sinCrear ? undefined : (n) => void crear(n)}
+        marca={(e) => (marcados.includes(e.id!) ? <span className="pill pri">agregado</span> : null)} />}
     </Sheet>
   )
 }
