@@ -61,10 +61,12 @@ h3 { font-size: 16px; margin: 0; font-weight: 700; text-wrap: balance; }
 .catalog-filtros label { min-width: 0; font-size: 14px; color: var(--muted); }
 .catalog-filtros select { margin-top: 5px; font-size: 16px; }
 .catalog-categoria { margin-top: 24px; }
+.catalog-categoria > h2 { font-size: 22px; color: var(--text); letter-spacing: normal; text-transform: none; margin-bottom: 12px; }
 .catalog-duracion + .catalog-duracion { margin-top: 10px; }
 .catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .catalog-grid .card { margin: 0; min-width: 0; min-height: 122px; padding: 14px; overflow-wrap: anywhere; }
-.catalog-grid .small { margin-top: 5px; font-size: 14px; }
+.catalog-grid .card h3 { font-size: 22px; line-height: 1.2; }
+.catalog-grid .small { margin-top: 7px; font-size: 16px; font-weight: 650; color: var(--text); }
 .catalog-contenido { margin-top: 10px; font-size: 13px; }
 
 .app { display: flex; flex-direction: column; min-height: 100%; }

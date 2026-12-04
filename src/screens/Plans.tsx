@@ -75,8 +75,8 @@ export function PlansScreen() {
               return <div key={d.valor} className="catalog-duracion">
                 <div className="catalog-grid">
                   {planesDuracion.map((p) => <button key={p.id} className="card" aria-label={`${p.nombre} Consultar rutina`} onClick={() => nav.ir({ v: 'guiaPlan', id: p.id })}>
-                    <h3>{p.dias ? p.minutos ? `${p.minutos} min` : `Versión ${p.id.match(/-v(\d+)$/)?.[1]}` : p.nombre}</h3>
-                    <div className="small muted">{p.dias ? `${p.dias} días por semana` : 'Rutina complementaria'}</div>
+                    <h3>{p.dias ? p.minutos ? `${p.minutos} minutos` : `Versión ${p.id.match(/-v(\d+)$/)?.[1]}` : p.nombre}</h3>
+                    <div className="small muted">{p.dias ? `${p.dias} días` : 'Rutina complementaria'}</div>
                     <div className="catalog-contenido muted">Rutina{p.secciones.some((s) => s.tipo === 'calentamiento') ? ' · Calentamiento' : ''}{p.secciones.some((s) => s.tipo === 'alternativas') ? ' · Alternativas' : ''}</div>
                   </button>)}
                 </div>
