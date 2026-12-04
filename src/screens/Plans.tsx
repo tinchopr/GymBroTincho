@@ -9,11 +9,20 @@ import guias from '../plan-guides/catalogo.json'
 
 const archivos = import.meta.glob('../plan-templates/*.json', { eager: true, import: 'default' })
 const PLANTILLAS = guias.map((g) => ({ id: g.id, plan: archivos[`../plan-templates/${g.id}.json`] }))
+const CATALOGO = guias.map((g) => ({
+  ...g,
+  dias: Number(g.id.match(/^intermedio-(\d)-dias/)?.[1]) || 0,
+  minutos: Number(g.id.match(/-(\d+)min$/)?.[1]) || 0,
+}))
+const CATEGORIAS = [{ valor: 3, nombre: '3 días' }, { valor: 4, nombre: '4 días' }, { valor: 5, nombre: '5 días' }, { valor: 0, nombre: 'Complementarios' }]
+const DURACIONES = [{ valor: 15, nombre: '15 minutos' }, { valor: 30, nombre: '30 minutos' }, { valor: 0, nombre: 'Sin duración indicada' }]
 
 export function PlansScreen() {
   const nav = useNav()
   const planes = useLiveQuery(() => db.plans.toArray(), [])
   const dias = useLiveQuery(() => db.planDays.toArray(), [])
+  const [categoria, setCategoria] = useState('todos')
+  const [duracion, setDuracion] = useState('todos')
   const crear = async () => {
     const id = await db.plans.add({ nombre: 'Plan nuevo', objetivo: null, activo: !(planes ?? []).some((p) => p.activo), cursor: 0, creado: Date.now() })
     await db.planDays.add({ plan_id: id, orden: 0, nombre: 'Día 1', bloques: [{ orden: 1, ejercicios: [] }] })
@@ -41,12 +50,42 @@ export function PlansScreen() {
           <button className="btn grow" onClick={() => void crear()}>Crear plan</button>
         </div>
         <h2>Catálogo de planes</h2>
-        {guias.map((p) => (
-          <button key={p.id} className="card" onClick={() => nav.ir({ v: 'guiaPlan', id: p.id })}>
-            <h3>{p.nombre}</h3>
-            <div className="small muted" style={{ marginTop: 4 }}>Consultar rutina{p.secciones.some((s) => s.tipo === 'calentamiento') ? ', calentamiento' : ''}{p.secciones.some((s) => s.tipo === 'alternativas') ? ' y alternativas' : ''}.</div>
-          </button>
-        ))}
+        <div className="catalog-filtros">
+          <label>Días por semana
+            <select aria-label="Filtrar planes por días" value={categoria} onChange={(e) => setCategoria(e.target.value)}>
+              <option value="todos">Todos</option>
+              {CATEGORIAS.map((c) => <option key={c.valor} value={c.valor}>{c.nombre}</option>)}
+            </select>
+          </label>
+          <label>Duración por sesión
+            <select aria-label="Filtrar planes por duración" value={duracion} onChange={(e) => setDuracion(e.target.value)}>
+              <option value="todos">Todas</option>
+              {DURACIONES.map((d) => <option key={d.valor} value={d.valor}>{d.nombre}</option>)}
+            </select>
+          </label>
+        </div>
+        {CATEGORIAS.filter((c) => categoria === 'todos' || categoria === String(c.valor)).map((c) => {
+          const planesCategoria = CATALOGO.filter((p) => p.dias === c.valor && (duracion === 'todos' || p.minutos === Number(duracion)))
+          if (!planesCategoria.length) return null
+          return <section key={c.valor} className="catalog-categoria" aria-label={c.nombre}>
+            <h2>{c.nombre}</h2>
+            {DURACIONES.map((d) => {
+              const planesDuracion = planesCategoria.filter((p) => p.minutos === d.valor).sort((a, b) => a.id.localeCompare(b.id))
+              if (!planesDuracion.length) return null
+              return <div key={d.valor} className="catalog-duracion">
+                <h3 className="catalog-subtitulo">{d.nombre}</h3>
+                <div className="catalog-grid">
+                  {planesDuracion.map((p) => <button key={p.id} className="card" aria-label={`${p.nombre} Consultar rutina`} onClick={() => nav.ir({ v: 'guiaPlan', id: p.id })}>
+                    <h3>{p.dias ? p.minutos ? `${p.minutos} min` : `Versión ${p.id.match(/-v(\d+)$/)?.[1]}` : p.nombre}</h3>
+                    <div className="small muted">{p.dias ? `${p.dias} días por semana` : 'Rutina complementaria'}</div>
+                    <div className="catalog-contenido muted">Rutina{p.secciones.some((s) => s.tipo === 'calentamiento') ? ' · Calentamiento' : ''}{p.secciones.some((s) => s.tipo === 'alternativas') ? ' · Alternativas' : ''}</div>
+                  </button>)}
+                </div>
+              </div>
+            })}
+          </section>
+        })}
+        {!CATALOGO.some((p) => (categoria === 'todos' || p.dias === Number(categoria)) && (duracion === 'todos' || p.minutos === Number(duracion))) && <div className="empty">No hay planes con esos filtros.</div>}
       </div>
     </>
   )
