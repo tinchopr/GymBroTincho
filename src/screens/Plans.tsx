@@ -73,7 +73,6 @@ export function PlansScreen() {
               const planesDuracion = planesCategoria.filter((p) => p.minutos === d.valor).sort((a, b) => a.id.localeCompare(b.id))
               if (!planesDuracion.length) return null
               return <div key={d.valor} className="catalog-duracion">
-                <h3 className="catalog-subtitulo">{d.nombre}</h3>
                 <div className="catalog-grid">
                   {planesDuracion.map((p) => <button key={p.id} className="card" aria-label={`${p.nombre} Consultar rutina`} onClick={() => nav.ir({ v: 'guiaPlan', id: p.id })}>
                     <h3>{p.dias ? p.minutos ? `${p.minutos} min` : `Versión ${p.id.match(/-v(\d+)$/)?.[1]}` : p.nombre}</h3>
