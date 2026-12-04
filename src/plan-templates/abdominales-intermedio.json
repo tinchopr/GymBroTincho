@@ -1,0 +1,58 @@
+{
+  "formato": "plan-gym/v1",
+  "plan": {
+    "nombre": "Abdominales · Intermedio",
+    "objetivo": "Dos sesiones por semana, con al menos un día de descanso entre ellas. Aumentá la carga gradualmente cuando alcances 3 series de 15 con buena técnica.",
+    "guia_id": "abdominales-intermedio"
+  },
+  "dias": [
+    {
+      "nombre": "Día 1 · Abdominales",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "Abdominales crunch con peso",
+              "grupo": "core",
+              "series": 3,
+              "reps": 8,
+              "notas": "Objetivo: 8–15 repeticiones. Descanso: 90 segundos."
+            },
+            {
+              "ejercicio": "Crunch inverso",
+              "grupo": "core",
+              "series": 3,
+              "reps": 8,
+              "notas": "Objetivo: 8–15 repeticiones. Descanso: 90 segundos."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Día 2 · Abdominales",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "Elevación de piernas colgado",
+              "grupo": "core",
+              "series": 3,
+              "reps": 8,
+              "notas": "Objetivo: 8–15 repeticiones. Descanso: 90 segundos."
+            },
+            {
+              "ejercicio": "Crunch abdominal en polea",
+              "grupo": "core",
+              "series": 3,
+              "reps": 8,
+              "notas": "Objetivo: 8–15 repeticiones. Descanso: 90 segundos."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "formato": "plan-gym/v1",
+  "plan": {
+    "nombre": "Movilidad y prevención",
+    "guia_id": "movilidad-prevencion",
+    "objetivo": "Consultá calentamiento y alternativas desde la guía del plan. Los rangos completos están en las notas; los campos de registro arrancan en el mínimo del rango."
+  },
+  "dias": [
+    {
+      "nombre": "Movilidad diaria",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "Cat Cow",
+              "grupo": "movilidad",
+              "series": [
+                {
+                  "seg": 60
+                }
+              ],
+              "notas": "Controlá la técnica. Consultá la guía para las indicaciones por lado y los movimientos."
+            }
+          ]
+        },
+        {
+          "orden": 2,
+          "ejercicios": [
+            {
+              "ejercicio": "Zancada Spiderman con rotación torácica",
+              "grupo": "movilidad",
+              "series": [
+                {
+                  "seg": 30
+                }
+              ],
+              "notas": "Variante original: World’s Greatest Stretch. Controlá la técnica. Consultá la guía para las indicaciones por lado y los movimientos."
+            }
+          ]
+        },
+        {
+          "orden": 3,
+          "ejercicios": [
+            {
+              "ejercicio": "Asian Squat",
+              "grupo": "movilidad",
+              "series": [
+                {
+                  "seg": 60
+                }
+              ],
+              "notas": "Controlá la técnica. Consultá la guía para las indicaciones por lado y los movimientos."
+            }
+          ]
+        },
+        {
+          "orden": 4,
+          "ejercicios": [
+            {
+              "ejercicio": "Half Kneeling Thoracic Rotations",
+              "grupo": "movilidad",
+              "series": [
+                {
+                  "seg": 30
+                }
+              ],
+              "notas": "Controlá la técnica. Consultá la guía para las indicaciones por lado y los movimientos."
+            }
+          ]
+        },
+        {
+          "orden": 5,
+          "ejercicios": [
+            {
+              "ejercicio": "Wall Slides",
+              "grupo": "movilidad",
+              "series": [
+                {
+                  "seg": 60
+                }
+              ],
+              "notas": "Controlá la técnica. Consultá la guía para las indicaciones por lado y los movimientos."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Prevención",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "(Weighted) Prone Arm Circles",
+              "grupo": "hombros",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Objetivo: 10-15. Lay on floor or bench, avoid arching back, keep arms extended, make a big circle forward and back with arms."
+            }
+          ]
+        },
+        {
+          "orden": 2,
+          "ejercicios": [
+            {
+              "ejercicio": "Wall Slides",
+              "grupo": "movilidad",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Objetivo: 10-15. Avoid arching back, press arms upward, stay in contact with the wall."
+            }
+          ]
+        },
+        {
+          "orden": 3,
+          "ejercicios": [
+            {
+              "ejercicio": "Banded Hip Abductions",
+              "grupo": "gluteo",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Objetivo: 10-15. Wrap banda around knees, use glutes to push knees out, perform 1 set with torso bent forward and 1 sent with torso bent back."
+            }
+          ]
+        },
+        {
+          "orden": 4,
+          "ejercicios": [
+            {
+              "ejercicio": "Dead Hangs",
+              "grupo": "espalda",
+              "series": [
+                {
+                  "seg": 10
+                }
+              ],
+              "notas": "Objetivo: ~10-60 seconds. Hang onto pull-up bar with overhand grip, relax your whole body."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

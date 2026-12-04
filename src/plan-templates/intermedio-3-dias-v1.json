@@ -1,0 +1,494 @@
+{
+  "formato": "plan-gym/v1",
+  "plan": {
+    "nombre": "Intermedio · 3 días V1",
+    "objetivo": "Cuerpo completo A/B/C, tres veces por semana con al menos un día libre entre sesiones. Hacé movilidad y series progresivas de calentamiento antes del trabajo principal. Calentamiento: cardio suave opcional 5 min; círculos de brazos 5 por sentido, pasadas con banda 5, aperturas con banda 10, rotaciones externas con banda y con peso 10 por lado, balanceos de pierna hacia adelante y laterales 5 por lado, sentadilla profunda 30 s y dead bug 5 por lado. Para el primer ejercicio de tren superior y el primero de tren inferior: 8 reps al 50 %, 3–4 al 70 % y 1–2 al 90 % del peso de trabajo, con descansos de 1, 1 y 2 min respectivamente.",
+    "guia_id": "intermedio-3-dias-v1"
+  },
+  "dias": [
+    {
+      "nombre": "Día A · Cuerpo completo",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "Press de banca con barra",
+              "grupo": "pecho",
+              "notas": "Objetivo: 8–10 reps. Descanso: 2–3 min. Alternativas: Press plano con mancuernas, en máquina, Smith o polea; press con mancuernas agarre neutro.",
+              "series": [
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "orden": 2,
+          "ejercicios": [
+            {
+              "ejercicio": "Peso muerto rumano con mancuernas",
+              "grupo": "isquiotibiales",
+              "notas": "Objetivo: 8–10 reps. Descanso: 2–3 min. Alternativas: Peso muerto rumano con barra; hiperextensiones enfocadas en espalda e isquiotibiales.",
+              "series": [
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "orden": 3,
+          "ejercicios": [
+            {
+              "ejercicio": "Dominadas con agarre prono",
+              "grupo": "espalda",
+              "notas": "Objetivo: 6–12 reps. Agregá lastre solo si corresponde. Descanso: 2–3 min. Alternativas: Dominadas supinas, con banda o negativas; remo invertido; jalón al pecho o arrodillado.",
+              "series": [
+                {
+                  "reps": 6
+                },
+                {
+                  "reps": 6
+                },
+                {
+                  "reps": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "orden": 4,
+          "ejercicios": [
+            {
+              "ejercicio": "Sentadilla búlgara",
+              "grupo": "cuadriceps",
+              "notas": "Objetivo: 8–10 reps. Por pierna; descanso: 1 min por pierna. Alternativas: Sentadilla dividida con talón elevado, estocadas caminando o hacia atrás, subidas al cajón con peso.",
+              "series": [
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "orden": 5,
+          "ejercicios": [
+            {
+              "ejercicio": "Aperturas de pecho sentado en polea",
+              "grupo": "pecho",
+              "notas": "Objetivo: 10–15 reps. Superserie A1 con vuelos laterales; descansá 1 min entre ejercicios. Alternativas: Aperturas de pie en polea, en máquina o con mancuernas; flexiones con banda.",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "ejercicio": "Vuelos laterales con mancuernas",
+              "grupo": "hombros",
+              "notas": "Objetivo: 15–20 reps. Superserie A2 con aperturas en polea; descansá 1 min entre ejercicios. Alternativas: Vuelos laterales en polea, acostado en banco inclinado o inclinado hacia la polea; remo al mentón con agarre ancho como último recurso.",
+              "series": [
+                {
+                  "reps": 15
+                },
+                {
+                  "reps": 15
+                },
+                {
+                  "reps": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "orden": 6,
+          "ejercicios": [
+            {
+              "ejercicio": "Elevación de gemelos de pie con peso libre",
+              "grupo": "gemelos",
+              "notas": "Objetivo: 10–15 reps. Barra o mancuernas. Superserie B1 con face pull; descansá 1 min entre ejercicios. Alternativas: Gemelos en Smith con puntas elevadas, a una pierna con peso o en prensa.",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "ejercicio": "Face pull",
+              "grupo": "hombros",
+              "notas": "Objetivo: 10 reps. Superserie B2 con gemelos; descansá 1 min entre ejercicios. Alternativas: Face pull inclinado con mancuernas, círculos de brazos boca abajo con o sin peso, deslizamientos en pared.",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Día B · Cuerpo completo",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "Sentadilla con barra",
+              "grupo": "cuadriceps",
+              "notas": "Objetivo: 8–10 reps. Descanso: 2–3 min. Alternativas: Prensa enfocada en cuádriceps, sentadilla en Smith o a cajón, subida al cajón con peso, sentadilla goblet o búlgara.",
+              "series": [
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "orden": 2,
+          "ejercicios": [
+            {
+              "ejercicio": "Press militar con barra, de pie",
+              "grupo": "hombros",
+              "notas": "Objetivo: 6–8 reps. Descanso: 2–3 min. Alternativas: Press de hombros con mancuernas de pie o sentado, agarre neutro sentado o press landmine en media rodilla.",
+              "series": [
+                {
+                  "reps": 6
+                },
+                {
+                  "reps": 6
+                },
+                {
+                  "reps": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "orden": 3,
+          "ejercicios": [
+            {
+              "ejercicio": "Camilla de isquiotibiales sentado",
+              "grupo": "isquiotibiales",
+              "notas": "Objetivo: 10–15 reps. Descanso: 1,5–2 min. Alternativas: Curl de isquiotibiales acostado, con pelota o con mancuerna.",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "orden": 4,
+          "ejercicios": [
+            {
+              "ejercicio": "Remo sentado en polea",
+              "grupo": "espalda",
+              "notas": "Objetivo: 10–12 reps. Enfocá la espalda media/alta. Superserie A1 con flexiones; descansá 1 min entre ejercicios. Alternativas: Remo con mancuernas o máquina con pecho apoyado; remo con barra enfocado en espalda media y alta.",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "ejercicio": "Flexiones de brazos con banda",
+              "grupo": "pecho",
+              "notas": "Objetivo: 10 reps. 10 o más reps; última serie al fallo. Superserie A2 con remo; descansá 1 min entre ejercicios. Alternativas: Press banca, flexiones, press con mancuernas o Smith con agarre cerrado; extensiones en polea.",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10,
+                  "al_fallo": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "orden": 5,
+          "ejercicios": [
+            {
+              "ejercicio": "Extensión de tríceps sobre la cabeza con mancuerna",
+              "grupo": "triceps",
+              "notas": "Objetivo: 10–15 reps. En banco inclinado a 45°. Descanso: 1,5–2 min. Alternativas: Extensión sobre cabeza con cuerda, extensión en polea, press francés inclinado o extensión cruzada en poleas.",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "orden": 6,
+          "ejercicios": [
+            {
+              "ejercicio": "Gemelos sentado en máquina",
+              "grupo": "gemelos",
+              "notas": "Objetivo: 10–15 reps. Con carga. Superserie B1 con plancha RKC; descansá 1 min entre ejercicios. Alternativas: Elevaciones de gemelos sentado sin carga.",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "ejercicio": "Plancha RKC",
+              "grupo": "core",
+              "notas": "Objetivo: 30–60 s. Superserie B2 con gemelos; descansá 1 min entre ejercicios. Alternativas: Plancha lateral, bird dog, press Pallof o dead bug.",
+              "series": [
+                {
+                  "seg": 30
+                },
+                {
+                  "seg": 30
+                },
+                {
+                  "seg": 30
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Día C · Cuerpo completo",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "Peso muerto con barra",
+              "grupo": "isquiotibiales",
+              "notas": "Objetivo: 6–8 reps. Descanso: 2–3 min. Alternativas: Peso muerto sumo o con barra hexagonal, peso muerto rumano con mancuernas, hiperextensiones o prensa enfocada en glúteos.",
+              "series": [
+                {
+                  "reps": 6
+                },
+                {
+                  "reps": 6
+                },
+                {
+                  "reps": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "orden": 2,
+          "ejercicios": [
+            {
+              "ejercicio": "Press inclinado con mancuernas",
+              "grupo": "pecho",
+              "notas": "Objetivo: 10–12 reps. Inclinación baja. Superserie A1 con remo; descansá 1 min entre ejercicios. Alternativas: Press inclinado bajo con barra, máquina, Smith o polea; flexiones declinadas con banda.",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "ejercicio": "Remo con mancuernas con pecho apoyado",
+              "grupo": "espalda",
+              "notas": "Objetivo: 10–12 reps. Enfocá la espalda media/alta. Superserie A2 con press; descansá 1 min entre ejercicios. Alternativas: Remo con barra, remo sentado en polea o remo en máquina con pecho apoyado.",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "orden": 3,
+          "ejercicios": [
+            {
+              "ejercicio": "Camilla de cuádriceps",
+              "grupo": "cuadriceps",
+              "notas": "Objetivo: 10–15 reps. Descanso: 1,5–2 min. Alternativas: Sentadilla sissy, sentadilla goblet con talón elevado o estocadas hacia atrás.",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "orden": 4,
+          "ejercicios": [
+            {
+              "ejercicio": "Vuelos laterales en polea",
+              "grupo": "hombros",
+              "notas": "Objetivo: 15–20 reps. Descanso: 1,5–2 min. Alternativas: Vuelos laterales con mancuernas, acostado en banco inclinado o inclinado hacia la polea; remo al mentón con agarre ancho como último recurso.",
+              "series": [
+                {
+                  "reps": 15
+                },
+                {
+                  "reps": 15
+                },
+                {
+                  "reps": 15
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "orden": 5,
+          "ejercicios": [
+            {
+              "ejercicio": "Curl de bíceps en polea",
+              "grupo": "biceps",
+              "notas": "Objetivo: 10–15 reps. De pie; descanso: 1,5–2 min. Alternativas: Curl sentado con mancuernas o curl spider con mancuernas.",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "orden": 6,
+          "ejercicios": [
+            {
+              "ejercicio": "Face pull",
+              "grupo": "hombros",
+              "notas": "Objetivo: 10 reps. Superserie B1 con bird dog; descansá 1 min entre ejercicios. Alternativas: Face pull inclinado con mancuernas, círculos de brazos boca abajo con o sin peso, deslizamientos en pared.",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ]
+            },
+            {
+              "ejercicio": "Bird dog",
+              "grupo": "core",
+              "notas": "Objetivo: 5 reps. Por lado. Superserie B2 con face pull; descansá 1 min entre ejercicios. Alternativas: Plancha RKC o lateral, press Pallof o dead bug.",
+              "series": [
+                {
+                  "reps": 5
+                },
+                {
+                  "reps": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

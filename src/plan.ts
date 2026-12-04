@@ -7,6 +7,7 @@ export const PLAN_FORMAT = 'plan-gym/v1'
 export interface ImpEj { original: string; clave: string; notas: string | null; series: PSet[] }
 export interface ImpDia { nombre: string; bloques: { orden: number; ejercicios: ImpEj[] }[] }
 export interface ImpPlan {
+  guia_id?: string
   nombre: string
   objetivo: string | null
   dias: ImpDia[]
@@ -90,6 +91,7 @@ export function leerPlan(texto: string, catalogo: Exercise[]): ImpPlan {
   }
   if (data.formato !== PLAN_FORMAT) out.errores.push(`Formato no reconocido: "${String(data.formato ?? '')}". Se esperaba "${PLAN_FORMAT}".`)
   const cab = (data.plan ?? data.programa ?? {}) as Record<string, unknown>
+  if (typeof cab.guia_id === 'string') out.guia_id = cab.guia_id
   if (typeof cab.nombre === 'string' && cab.nombre.trim()) out.nombre = cab.nombre.trim()
   if (typeof cab.objetivo === 'string' && cab.objetivo.trim()) out.objetivo = cab.objetivo.trim()
 
@@ -169,7 +171,7 @@ export async function guardarPlan(imp: ImpPlan, resoluciones: Map<string, Resolu
   }
   return db.transaction('rw', db.plans, db.planDays, async () => {
     if (activar) for (const p of await db.plans.toArray()) await db.plans.update(p.id!, { activo: false })
-    const planId = await db.plans.add({ nombre: imp.nombre, objetivo: imp.objetivo, activo: activar, cursor: 0, creado: Date.now() })
+    const planId = await db.plans.add({ nombre: imp.nombre, objetivo: imp.objetivo, guia_id: imp.guia_id, activo: activar, cursor: 0, creado: Date.now() })
     await db.planDays.bulkAdd(imp.dias.map((d, i) => ({
       plan_id: planId, orden: i, nombre: d.nombre,
       bloques: d.bloques.map((b) => ({
@@ -202,7 +204,7 @@ export async function exportarPlan(planId: number): Promise<string> {
   }
   return JSON.stringify({
     formato: PLAN_FORMAT,
-    plan: { nombre: plan.nombre, objetivo: plan.objetivo ?? undefined },
+    plan: { nombre: plan.nombre, objetivo: plan.objetivo ?? undefined, guia_id: plan.guia_id },
     dias: dias.map((d) => ({
       nombre: d.nombre,
       bloques: d.bloques.map((b) => ({

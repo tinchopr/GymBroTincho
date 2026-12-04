@@ -57,6 +57,17 @@ input:focus, textarea:focus, select:focus { outline: 2px solid var(--pri); outli
 h2 { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 20px 2px 8px; font-weight: 700; }
 h2:first-child { margin-top: 4px; }
 h3 { font-size: 16px; margin: 0; font-weight: 700; text-wrap: balance; }
+.catalog-filtros { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.catalog-filtros label { min-width: 0; font-size: 14px; color: var(--muted); }
+.catalog-filtros select { margin-top: 5px; font-size: 16px; }
+.catalog-categoria { margin-top: 24px; }
+.catalog-categoria > h2 { font-size: 22px; color: var(--text); letter-spacing: normal; text-transform: none; margin-bottom: 12px; }
+.catalog-duracion + .catalog-duracion { margin-top: 10px; }
+.catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.catalog-grid .card { margin: 0; min-width: 0; min-height: 122px; padding: 14px; overflow-wrap: anywhere; }
+.catalog-grid .card h3 { font-size: 22px; line-height: 1.2; }
+.catalog-grid .small { margin-top: 7px; font-size: 16px; font-weight: 650; color: var(--text); }
+.catalog-contenido { margin-top: 10px; font-size: 13px; }
 
 .app { display: flex; flex-direction: column; min-height: 100%; }
 .main { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 12px 14px calc(92px + env(safe-area-inset-bottom)); }
@@ -244,6 +255,8 @@ body.fijo { overflow: hidden; }
 .sheet-b { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; overflow-y: auto; padding: 4px 14px calc(18px + env(safe-area-inset-bottom)); flex: 1; }
 .dialog { background: var(--surface); margin: auto 18px; border-radius: 28px; padding: 20px; max-width: 420px; width: 100%; align-self: center; }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 60; background: var(--text); color: var(--bg); padding: 11px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; max-width: 88%; text-align: center; }
+.toast-actions { display: flex; justify-content: center; gap: 12px; margin-top: 6px; }
+.toast-link { padding: 8px 2px; text-decoration: underline; font-weight: 700; }
 
 .ed-serie { display: grid; grid-template-columns: 18px repeat(4, 1fr) 42px 26px; gap: 4px; align-items: center; margin-bottom: 4px; }
 .ed-serie input { padding: 4px 2px; min-height: 32px; text-align: center; border-radius: 11px; font-size: 14.5px; font-weight: 650; }

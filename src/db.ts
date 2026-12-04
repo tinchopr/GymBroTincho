@@ -70,6 +70,7 @@ export interface PExercise { exercise_id: number; notas: string | null; series: 
 export interface PBlock { orden: number; ejercicios: PExercise[] }
 
 export interface Plan {
+  guia_id?: string
   id?: number
   nombre: string
   objetivo: string | null

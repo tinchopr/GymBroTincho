@@ -4,6 +4,7 @@ import { db, type Exercise, type Session, type SetLog, type Settings, type Tramo
 import { alinearArriba, bajarConEnter, Chevron, Desplegable, Escala10, HistorialLista, Ico, MediaView, Picker, Sheet, Stepper, TopBar, useDialogos, useNav, useTieneMedia } from '../ui'
 import { AYUDA_TEC, etiqueta, fmtDur, fmtFecha, fmtFechaCorta, NOMBRE_TEC, resumenTramos, pesoDesdeTexto, pesoTxt, plural, resumenSets, rotuloPeso, setValido, tecCorta, ultimaVez, unidadPeso } from '../lib'
 import { agregarEjercicio, agregarSerie, descartarSesion, sesionEnCurso, terminarSesion } from '../actions'
+import guias from '../plan-guides/catalogo.json'
 
 export type Item = { key: string; bloque: number; orden: number; ex: Exercise; sets: SetLog[] }
 
@@ -31,6 +32,12 @@ export function SessionScreen({ settings }: { settings: Settings }) {
   const nav = useNav()
   const { avisar } = useDialogos()
   const sesion = useLiveQuery(() => sesionEnCurso(), [])
+  const guiaId = useLiveQuery(async () => {
+    if (sesion?.plan_day_id == null) return null
+    const dia = await db.planDays.get(sesion.plan_day_id)
+    const plan = dia ? await db.plans.get(dia.plan_id) : null
+    return plan?.guia_id ?? guias.find((g) => g.nombre === plan?.nombre)?.id ?? null
+  }, [sesion?.plan_day_id])
   const sets = useLiveQuery(async () => (sesion?.id ? db.setLogs.where('session_id').equals(sesion.id).toArray() : []), [sesion?.id])
   const ejercicios = useLiveQuery(() => db.exercises.toArray(), [])
   const [abierto, setAbiertoLocal] = useState<number | null>(memoria.abierto)
@@ -93,6 +100,7 @@ export function SessionScreen({ settings }: { settings: Settings }) {
       <TopBar titulo={sesion.nombre} sub={`${sesion.retro ? fmtFecha(sesion.fecha) : fmtDur(ahora - sesion.inicio)} · ${hechas} de ${total} series`} atras
         der={<button className="btn primary sm" onClick={() => nav.ir({ v: 'cerrar' })}>Terminar</button>} />
       <div className="main sin-tabs">
+        {guiaId && <button className="btn block" style={{ marginBottom: 12 }} onClick={() => nav.ir({ v: 'guiaPlan', id: guiaId })}>Consultar calentamiento y alternativas</button>}
         <div className="bar" style={{ marginBottom: 10 }}><i style={{ width: `${total ? (hechas / total) * 100 : 0}%` }} /></div>
         {!items.length && <div className="empty">Sesión vacía. Agregá el primer ejercicio.</div>}
 
@@ -164,6 +172,11 @@ const aNum = (v: string): number | null => { const n = Number(v.replace(',', '.'
 export function Tarjeta(props: { item: Item; sesion: Session; porEjercicio: boolean; onMarcar: () => void; editando?: boolean }) {
   const { item, sesion, porEjercicio, onMarcar, editando = false } = props
   const { ex, sets } = item
+  const guiaCambio = useLiveQuery(async () => {
+    if (sesion.plan_id == null) return undefined
+    const plan = await db.plans.get(sesion.plan_id)
+    return plan?.guia_id ?? guias.find((g) => g.nombre === plan?.nombre)?.id
+  }, [sesion.plan_id])
   const { confirmar } = useDialogos()
   const [previo, setPrevio] = useState<{ fecha: string; txt: string } | null>(null)
   const [hoja, setHoja] = useState<'historial' | 'media' | 'cambiar' | null>(null)
@@ -240,6 +253,7 @@ export function Tarjeta(props: { item: Item; sesion: Session; porEjercicio: bool
       )}
       {hoja === 'cambiar' && (
         <Picker titulo={`Reemplazar ${ex.nombre}`} onCerrar={() => setHoja(null)}
+          comparar={ex} guiaId={guiaCambio}
           onElegir={(nuevo) => { void db.setLogs.bulkUpdate(sets.map((s) => ({ key: s.id!, changes: { exercise_id: nuevo.id! } }))) }} />
       )}
     </div>

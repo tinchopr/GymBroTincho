@@ -5,11 +5,24 @@ import { alinearArriba, bajarConEnter, Chevron, Chips, Desplegable, Picker, Shee
 import { AYUDA_TEC, etiqueta, plural, GRUPOS, guardarArchivo, NOMBRE_TEC, numES, pesoDesdeTexto, pesoTxt, resumenSets, rotuloPeso, setValido, slugify } from '../lib'
 import { activarPlan, borrarPlan, duplicarDia, reordenarDias } from '../actions'
 import { EJEMPLO_PLAN, exportarPlan, guardarPlan, leerPlan, pedidoParaIA, type ImpPlan, type Resolucion } from '../plan'
+import guias from '../plan-guides/catalogo.json'
+
+const archivos = import.meta.glob('../plan-templates/*.json', { eager: true, import: 'default' })
+const PLANTILLAS = guias.map((g) => ({ id: g.id, plan: archivos[`../plan-templates/${g.id}.json`] }))
+const CATALOGO = guias.map((g) => ({
+  ...g,
+  dias: Number(g.id.match(/^intermedio-(\d)-dias/)?.[1]) || 0,
+  minutos: Number(g.id.match(/-(\d+)min$/)?.[1]) || 0,
+}))
+const CATEGORIAS = [{ valor: 3, nombre: '3 días' }, { valor: 4, nombre: '4 días' }, { valor: 5, nombre: '5 días' }, { valor: 0, nombre: 'Complementarios' }]
+const DURACIONES = [{ valor: 15, nombre: '15 minutos' }, { valor: 30, nombre: '30 minutos' }, { valor: 0, nombre: 'Sin duración indicada' }]
 
 export function PlansScreen() {
   const nav = useNav()
   const planes = useLiveQuery(() => db.plans.toArray(), [])
   const dias = useLiveQuery(() => db.planDays.toArray(), [])
+  const [categoria, setCategoria] = useState('todos')
+  const [duracion, setDuracion] = useState('todos')
   const crear = async () => {
     const id = await db.plans.add({ nombre: 'Plan nuevo', objetivo: null, activo: !(planes ?? []).some((p) => p.activo), cursor: 0, creado: Date.now() })
     await db.planDays.add({ plan_id: id, orden: 0, nombre: 'Día 1', bloques: [{ orden: 1, ejercicios: [] }] })
@@ -36,9 +49,68 @@ export function PlansScreen() {
           <button className="btn primary grow" onClick={() => nav.ir({ v: 'importar' })}>Importar plan</button>
           <button className="btn grow" onClick={() => void crear()}>Crear plan</button>
         </div>
+        <h2>Catálogo de planes</h2>
+        <div className="catalog-filtros">
+          <label>Días por semana
+            <select aria-label="Filtrar planes por días" value={categoria} onChange={(e) => setCategoria(e.target.value)}>
+              <option value="todos">Todos</option>
+              {CATEGORIAS.map((c) => <option key={c.valor} value={c.valor}>{c.nombre}</option>)}
+            </select>
+          </label>
+          <label>Duración por sesión
+            <select aria-label="Filtrar planes por duración" value={duracion} onChange={(e) => setDuracion(e.target.value)}>
+              <option value="todos">Todas</option>
+              {DURACIONES.map((d) => <option key={d.valor} value={d.valor}>{d.nombre}</option>)}
+            </select>
+          </label>
+        </div>
+        {CATEGORIAS.filter((c) => categoria === 'todos' || categoria === String(c.valor)).map((c) => {
+          const planesCategoria = CATALOGO.filter((p) => p.dias === c.valor && (duracion === 'todos' || p.minutos === Number(duracion)))
+          if (!planesCategoria.length) return null
+          return <section key={c.valor} className="catalog-categoria" aria-label={c.nombre}>
+            <h2>{c.nombre}</h2>
+            {DURACIONES.map((d) => {
+              const planesDuracion = planesCategoria.filter((p) => p.minutos === d.valor).sort((a, b) => a.id.localeCompare(b.id))
+              if (!planesDuracion.length) return null
+              return <div key={d.valor} className="catalog-duracion">
+                <div className="catalog-grid">
+                  {planesDuracion.map((p) => <button key={p.id} className="card" aria-label={`${p.nombre} Consultar rutina`} onClick={() => nav.ir({ v: 'guiaPlan', id: p.id })}>
+                    <h3>{p.dias ? p.minutos ? `${p.minutos} minutos` : `Versión ${p.id.match(/-v(\d+)$/)?.[1]}` : p.nombre}</h3>
+                    <div className="small muted">{p.dias ? `${p.dias} días` : 'Rutina complementaria'}</div>
+                    <div className="catalog-contenido muted">Rutina{p.secciones.some((s) => s.tipo === 'calentamiento') ? ' · Calentamiento' : ''}{p.secciones.some((s) => s.tipo === 'alternativas') ? ' · Alternativas' : ''}</div>
+                  </button>)}
+                </div>
+              </div>
+            })}
+          </section>
+        })}
+        {!CATALOGO.some((p) => (categoria === 'todos' || p.dias === Number(categoria)) && (duracion === 'todos' || p.minutos === Number(duracion))) && <div className="empty">No hay planes con esos filtros.</div>}
       </div>
     </>
   )
+}
+
+export function GuideScreen({ id }: { id: string }) {
+  const nav = useNav()
+  const guia = guias.find((g) => g.id === id)
+  const plantilla = PLANTILLAS.find((p) => p.id === id)
+  const [tipo, setTipo] = useState('rutina')
+  if (!guia) return <><TopBar titulo="Guía" atras /><div className="empty">No se encontró esta guía.</div></>
+  return <>
+    <TopBar titulo={guia.nombre} atras />
+    <div className="main sin-tabs">
+      {plantilla && <button className="btn primary block" onClick={() => nav.ir({ v: 'importar', plantilla: id })}>Agregar a mis planes</button>}
+      <div className="row" style={{ margin: '16px 0', flexWrap: 'wrap' }}>
+        {(['rutina', 'calentamiento', 'alternativas'] as const).filter((t) => guia.secciones.some((s) => s.tipo === t)).map((t) =>
+          <button key={t} className={`chip${tipo === t ? ' on' : ''}`} aria-pressed={tipo === t} onClick={() => setTipo(t)}>{t === 'rutina' ? 'Rutina' : t === 'calentamiento' ? 'Calentamiento' : 'Alternativas'}</button>)}
+      </div>
+      {tipo === 'alternativas' && <div className="banner">En «Cambiar ejercicio», la categoría «Exercise Comparables» muestra las alternativas del ejercicio. «Todos los ejercicios» abre el catálogo completo con sus categorías.</div>}
+      {guia.secciones.filter((s) => s.tipo === tipo).map((s, i) => <details className="card" key={i} open>
+        <summary className="bold">{s.titulo}</summary>
+        <div style={{ overflowX: 'auto', marginTop: 12 }}><pre style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{s.texto}</pre></div>
+      </details>)}
+    </div>
+  </>
 }
 
 // ------------------------------------------------------------------ detalle de plan
@@ -49,6 +121,7 @@ export function PlanScreen({ id }: { id: number }) {
   const dias = useLiveQuery(async () => (await db.planDays.where('plan_id').equals(id).toArray()).sort((a, b) => a.orden - b.orden), [id])
   const nombres = useLiveQuery(async () => new Map((await db.exercises.toArray()).map((e) => [e.id!, e.nombre])), [])
   if (!plan || !dias) return <><TopBar titulo="Plan" atras /><div className="main sin-tabs"><div className="empty">Cargando…</div></div></>
+  const guiaId = plan.guia_id ?? guias.find((g) => g.nombre === plan.nombre)?.id
 
   const mover = async (i: number, d: number) => {
     const ids = dias.map((x) => x.id!)
@@ -70,6 +143,7 @@ export function PlanScreen({ id }: { id: number }) {
           <input id="pn" defaultValue={plan.nombre} onBlur={(e) => void db.plans.update(id, { nombre: e.target.value.trim() || 'Plan sin nombre' })} />
           <label className="f" htmlFor="po">Objetivo o notas</label>
           <textarea id="po" rows={2} defaultValue={plan.objetivo ?? ''} onBlur={(e) => void db.plans.update(id, { objetivo: e.target.value.trim() || null })} />
+          {guiaId && <button className="btn block" onClick={() => nav.ir({ v: 'guiaPlan', id: guiaId })}>Calentamiento y alternativas</button>}
           {!plan.activo && <button className="btn soft block" style={{ marginTop: 10 }} onClick={() => void activarPlan(id)}>Usar este plan</button>}
         </div>
 
@@ -163,6 +237,11 @@ export function PlanDayScreen({ id }: { id: number }) {
   const nav = useNav()
   const { confirmar, elegir } = useDialogos()
   const dia = useLiveQuery(() => db.planDays.get(id), [id])
+  const guiaCambio = useLiveQuery(async () => {
+    if (!dia) return undefined
+    const plan = await db.plans.get(dia.plan_id)
+    return plan?.guia_id ?? guias.find((g) => g.nombre === plan?.nombre)?.id
+  }, [dia?.plan_id])
   const ejercicios = useLiveQuery(() => db.exercises.toArray(), [])
   const [picker, setPicker] = useState<{ b: number; e: number | null } | null>(null)
   // Los cambios quedan en un borrador hasta tocar "Guardar". Van en refs para que guardar lea siempre lo último,
@@ -322,6 +401,7 @@ export function PlanDayScreen({ id }: { id: number }) {
       )}
       {picker && (
         <Picker multi={picker.e == null} titulo={picker.e == null ? `Agregar al bloque ${bloques[picker.b]?.orden}` : 'Cambiar ejercicio'}
+          comparar={picker.e == null ? undefined : mapa.get(bloques[picker.b].ejercicios[picker.e].exercise_id)} guiaId={guiaCambio}
           onCerrar={() => setPicker(null)} onElegir={elegido} />
       )}
     </>
@@ -329,7 +409,7 @@ export function PlanDayScreen({ id }: { id: number }) {
 }
 
 // ------------------------------------------------------------------ importar
-export function ImportScreen() {
+export function ImportScreen({ plantillaId }: { plantillaId?: string }) {
   const nav = useNav()
   const { avisar } = useDialogos()
   const ejercicios = useLiveQuery(() => db.exercises.toArray(), [])
@@ -350,6 +430,7 @@ export function ImportScreen() {
   const [confirmados, setConfirmados] = useState<Set<string>>(new Set())
   const confirmar = (clave: string, si: boolean) => setConfirmados((c) => { const n = new Set(c); if (si) n.add(clave); else n.delete(clave); return n })
   const file = useRef<HTMLInputElement>(null)
+  const plantillaLeida = useRef<string | null>(null)
   const mapa = useMemo(() => new Map((ejercicios ?? []).map((e) => [e.id!, e])), [ejercicios])
 
   const leer = (t: string) => {
@@ -360,6 +441,12 @@ export function ImportScreen() {
     setConfirmados(new Set())
     setRes(m); setImp(r)
   }
+  useEffect(() => {
+    const plantilla = PLANTILLAS.find((p) => p.id === plantillaId)
+    if (!plantilla || !ejercicios || plantillaLeida.current === plantilla.id) return
+    plantillaLeida.current = plantilla.id
+    leer(JSON.stringify(plantilla.plan))
+  }, [ejercicios, plantillaId])
   // Copia el pedido para el asistente. Si el navegador no deja copiar, lo muestra para copiarlo a mano.
   const copiarPedido = async (para: 'crear' | 'convertir') => {
     const t = pedidoParaIA(ejercicios ?? [], para)
@@ -400,6 +487,8 @@ export function ImportScreen() {
   const botonArchivo = (principal: boolean) => (
     <button className={`btn block${principal ? ' primary lg' : ''}`} style={{ marginTop: 12 }} onClick={() => file.current?.click()}>Elegir archivo</button>
   )
+
+  if (!imp && plantillaId && !ejercicios) return <><TopBar titulo="Importar plan" atras /><div className="main sin-tabs"><div className="empty">Cargando plantilla…</div></div></>
 
   if (!imp) return (
     <>
@@ -500,6 +589,7 @@ export function ImportScreen() {
               <label className="f" style={{ marginTop: 0 }} htmlFor="in">Nombre del plan</label>
               <input id="in" value={imp.nombre} onChange={(e) => setImp({ ...imp, nombre: e.target.value })} />
               <div className="small muted" style={{ marginTop: 8 }}>{imp.dias.length} {imp.dias.length === 1 ? 'día' : 'días'} · {nEj} ejercicios · {imp.resueltos.size - imp.desconocidos.length} reconocidos del catálogo</div>
+              {imp.objetivo && <div className="small muted" style={{ marginTop: 6 }}>{imp.objetivo}</div>}
             </div>
 
             {imp.desconocidos.length > 0 && (
@@ -557,7 +647,7 @@ export function ImportScreen() {
                       const id = imp.resueltos.get(e.clave)
                       const r = res.get(e.clave)
                       const nombre = id != null ? mapa.get(id)?.nombre : r?.tipo === 'vincular' ? mapa.get(r.id)?.nombre : r?.nombre
-                      return <div key={j} className="xsmall"><b>{nombre ?? e.original}</b> <span className="muted mono">{resumenSets(e.series)}</span></div>
+                      return <div key={j} className="xsmall"><b>{nombre ?? e.original}</b> <span className="muted mono">{resumenSets(e.series)}</span>{e.notas && <div className="muted">{e.notas}</div>}</div>
                     })}
                   </div>
                 ))}
