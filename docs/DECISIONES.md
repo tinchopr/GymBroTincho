@@ -183,4 +183,4 @@ Registro de qué se decidió y por qué. Lo más nuevo, arriba.
 | Siglas del entrenador conservadas en los nombres | Son las que el dueño ve en el gimnasio; las seis sin descifrar (I/V, BA, CD, PDB, RR, CC) quedaron así por decisión suya |
 
 El documento de diseño original está en `docs/historico/plan-diseno-v0.5.md`. Lo que contradiga a este archivo o a
-`CLAUDE.md` está superado.
+`CHATGPT.md` está superado.

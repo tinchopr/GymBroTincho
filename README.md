@@ -27,9 +27,10 @@ de dominio público.
 
 | Archivo | Para qué |
 |---|---|
-| `CLAUDE.md` | Contexto, reglas y trampas para trabajar el proyecto con Claude Code |
+| `CHATGPT.md` | Contexto, reglas y trampas para trabajar el proyecto con ChatGPT |
+| `AGENTS.md` | Entrada de instrucciones para Codex y otros asistentes compatibles |
 | `PROJECT_STATUS.md` | Qué está hecho, qué falta, limitaciones conocidas |
 | `docs/DECISIONES.md` | Decisiones tomadas y sus razones |
 | `docs/DEPLOY.md` | Cómo publicarla en un hosting propio |
 | `docs/formato-plan-gym.md` | Formato del archivo de plan importable |
-| `data/` | Catálogo en JSON (para pedirle planes nuevos a Claude) |
+| `data/` | Catálogo en JSON (para pedirle planes nuevos a ChatGPT) |

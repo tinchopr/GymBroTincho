@@ -92,7 +92,7 @@ video y scroll táctil con una hoja abierta.
 
 - Backup automático (Drive u otro): el dueño lo descartó por ahora; exigiría cuenta de Google
 - Incluir video/imagen en la copia de seguridad (zip)
-- Skill de Claude para generar planes en `plan-gym/v1` (el dueño dijo que más adelante)
+- Guía para ChatGPT para generar planes en `plan-gym/v1` (el dueño dijo que más adelante)
 
 ## Historial de sesiones de trabajo
 

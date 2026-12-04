@@ -416,7 +416,7 @@ export function ImportScreen() {
             </button>
             <button className="card" onClick={() => setModo('crear')}>
               <h3>Quiero que una IA me arme un plan</h3>
-              <div className="small muted" style={{ marginTop: 4 }}>Le pedís el plan a Claude u otra IA con un texto ya preparado y lo traés a la app.</div>
+              <div className="small muted" style={{ marginTop: 4 }}>Le pedís el plan a ChatGPT u otra IA con un texto ya preparado y lo traés a la app.</div>
             </button>
           </>
         )}
@@ -432,7 +432,7 @@ export function ImportScreen() {
               <b>Lo tengo en otro formato</b>
               <ol className="small muted" style={{ margin: '8px 0 12px', paddingLeft: 20 }}>
                 <li>Tocá <b>Copiar pedido</b>: lleva el formato de la app y tu lista de ejercicios.</li>
-                <li>Pegalo en Claude u otra IA y pasale tu plan (texto, foto o archivo). Le pide que lo pase tal cual, sin cambiarlo.</li>
+                <li>Pegalo en ChatGPT u otra IA y pasale tu plan (texto, foto o archivo). Le pide que lo pase tal cual, sin cambiarlo.</li>
                 <li>Copiá lo que te devuelve y pegalo acá abajo.</li>
               </ol>
               <button className="btn soft block" onClick={() => void copiarPedido('convertir')}>Copiar pedido para la IA</button>
@@ -448,7 +448,7 @@ export function ImportScreen() {
               <b>Pedile el plan a una IA</b>
               <ol className="small muted" style={{ margin: '8px 0 12px', paddingLeft: 20 }}>
                 <li>Tocá <b>Copiar pedido</b>: lleva el formato de la app y tu lista de ejercicios.</li>
-                <li>Pegalo en Claude u otra IA y contale qué querés entrenar.</li>
+                <li>Pegalo en ChatGPT u otra IA y contale qué querés entrenar.</li>
                 <li>Copiá el plan que te devuelve y pegalo acá abajo.</li>
               </ol>
               <button className="btn primary block" onClick={() => void copiarPedido('crear')}>Copiar pedido para la IA</button>

@@ -239,7 +239,7 @@ export const EJEMPLO_PLAN = `{
 }`
 
 /**
- * Texto listo para pegar en una IA (Claude u otra) y que devuelva un plan importable.
+ * Texto listo para pegar en una IA (ChatGPT u otra) y que devuelva un plan importable.
  * `crear`: la IA arma un plan nuevo. `convertir`: la IA pasa al formato un plan que la persona ya tiene.
  * Los dos llevan el formato, las reglas y los ejercicios del catálogo de esta persona.
  */

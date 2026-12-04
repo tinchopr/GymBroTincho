@@ -1,4 +1,4 @@
-> **Documento histórico (10-11-2026).** Es el plan de diseño previo a construir la app. Varias decisiones cambiaron después: ver `docs/DECISIONES.md` y `CLAUDE.md`, que son los vigentes.
+> **Documento histórico (10-11-2026).** Es el plan de diseño previo a construir la app. Varias decisiones cambiaron después: ver `docs/DECISIONES.md` y `CHATGPT.md`, que son los vigentes.
 
 # App de entrenamiento — Plan de diseño v0.5
 
