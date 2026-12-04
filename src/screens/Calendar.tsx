@@ -57,18 +57,19 @@ export function CalendarScreen() {
               const g = !!x?.gym.length, a = !!x?.act.length
               return (
                 <button key={f} onClick={() => setSel(f)} aria-pressed={sel === f}
-                  aria-label={`${fmtFechaLarga(f)}${g ? ', gimnasio' : ''}${a ? ', otra actividad' : ''}`}
+                  aria-label={`${fmtFechaLarga(f)}${g ? ', gimnasio registrado' : ''}${a ? ', otra actividad registrada' : ''}${!g && !a ? ', sin actividad registrada' : ''}`}
                   className={`${g && a ? 'ambos' : g ? 'gym' : a ? 'act' : ''}${f === hoy ? ' hoy' : ''}${f === sel ? ' sel' : ''}`}>
-                  {fechaDe(f).getDate()}
+                  <span>{fechaDe(f).getDate()}{g && <span aria-hidden="true"> ✓</span>}</span>
                   <span className="dots">{g && <i />}{a && <i className="a" />}</span>
                 </button>
               )
             })}
           </div>
           <div className="leyenda">
-            <span><i style={{ background: 'var(--pri)' }} />Gimnasio</span>
+            <span><i style={{ background: 'var(--pri)' }} />✓ Gimnasio</span>
             <span><i style={{ background: 'var(--act)' }} />Otra actividad</span>
           </div>
+          <div className="xsmall muted" style={{ marginTop: 8 }}>Sin marca: sin actividad registrada.</div>
         </div>
 
         <div className="row" style={{ marginBottom: 10 }}>

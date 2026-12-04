@@ -5,14 +5,10 @@ import { alinearArriba, bajarConEnter, Chevron, Chips, Desplegable, Picker, Shee
 import { AYUDA_TEC, etiqueta, plural, GRUPOS, guardarArchivo, NOMBRE_TEC, numES, pesoDesdeTexto, pesoTxt, resumenSets, rotuloPeso, setValido, slugify } from '../lib'
 import { activarPlan, borrarPlan, duplicarDia, reordenarDias } from '../actions'
 import { EJEMPLO_PLAN, exportarPlan, guardarPlan, leerPlan, pedidoParaIA, type ImpPlan, type Resolucion } from '../plan'
-import intermedio3Dias from '../plan-templates/intermedio-3-dias-v1.json'
-import abdominales from '../plan-templates/abdominales-intermedio.json'
 import guias from '../plan-guides/catalogo.json'
 
-const PLANTILLAS = [
-  { id: 'intermedio-3-dias-v1', nombre: 'Intermedio · 3 días V1', descripcion: 'Tres rutinas de cuerpo completo que rotan en orden A, B y C.', plan: intermedio3Dias },
-  { id: 'abdominales-intermedio', nombre: 'Abdominales · Intermedio', descripcion: 'Dos sesiones complementarias para abdominales.', plan: abdominales },
-]
+const archivos = import.meta.glob('../plan-templates/*.json', { eager: true, import: 'default' })
+const PLANTILLAS = guias.map((g) => ({ id: g.id, plan: archivos[`../plan-templates/${g.id}.json`] }))
 
 export function PlansScreen() {
   const nav = useNav()
@@ -66,11 +62,11 @@ export function GuideScreen({ id }: { id: string }) {
     <TopBar titulo={guia.nombre} atras />
     <div className="main sin-tabs">
       {plantilla && <button className="btn primary block" onClick={() => nav.ir({ v: 'importar', plantilla: id })}>Agregar a mis planes</button>}
-      {!plantilla && <div className="banner">Disponible para consultar. La importación al registro de entrenamiento todavía está pendiente.</div>}
       <div className="row" style={{ margin: '16px 0', flexWrap: 'wrap' }}>
         {(['rutina', 'calentamiento', 'alternativas'] as const).filter((t) => guia.secciones.some((s) => s.tipo === t)).map((t) =>
           <button key={t} className={`chip${tipo === t ? ' on' : ''}`} aria-pressed={tipo === t} onClick={() => setTipo(t)}>{t === 'rutina' ? 'Rutina' : t === 'calentamiento' ? 'Calentamiento' : 'Alternativas'}</button>)}
       </div>
+      {tipo === 'alternativas' && <div className="banner">Buscá el ejercicio en la tabla. Para usar una alternativa durante el entrenamiento, volvé a la sesión y tocá «Cambiar ejercicio».</div>}
       {guia.secciones.filter((s) => s.tipo === tipo).map((s, i) => <details className="card" key={i} open>
         <summary className="bold">{s.titulo}</summary>
         <div style={{ overflowX: 'auto', marginTop: 12 }}><pre style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>{s.texto}</pre></div>
@@ -87,6 +83,7 @@ export function PlanScreen({ id }: { id: number }) {
   const dias = useLiveQuery(async () => (await db.planDays.where('plan_id').equals(id).toArray()).sort((a, b) => a.orden - b.orden), [id])
   const nombres = useLiveQuery(async () => new Map((await db.exercises.toArray()).map((e) => [e.id!, e.nombre])), [])
   if (!plan || !dias) return <><TopBar titulo="Plan" atras /><div className="main sin-tabs"><div className="empty">Cargando…</div></div></>
+  const guiaId = plan.guia_id ?? guias.find((g) => g.nombre === plan.nombre)?.id
 
   const mover = async (i: number, d: number) => {
     const ids = dias.map((x) => x.id!)
@@ -108,6 +105,7 @@ export function PlanScreen({ id }: { id: number }) {
           <input id="pn" defaultValue={plan.nombre} onBlur={(e) => void db.plans.update(id, { nombre: e.target.value.trim() || 'Plan sin nombre' })} />
           <label className="f" htmlFor="po">Objetivo o notas</label>
           <textarea id="po" rows={2} defaultValue={plan.objetivo ?? ''} onBlur={(e) => void db.plans.update(id, { objetivo: e.target.value.trim() || null })} />
+          {guiaId && <button className="btn block" onClick={() => nav.ir({ v: 'guiaPlan', id: guiaId })}>Calentamiento y alternativas</button>}
           {!plan.activo && <button className="btn soft block" style={{ marginTop: 10 }} onClick={() => void activarPlan(id)}>Usar este plan</button>}
         </div>
 

@@ -51,3 +51,16 @@ Es el archivo que acepta **Planes → Importar plan** en GymBro, y el mismo que 
 - Sesiones de 5 a 7 bloques: 1 movilidad, 2 core, 3 potencia y pliometría, 4-5 fuerza principal, 6-7 accesorios.
 - Usar los nombres exactos de `data/catalogo-ejercicios.json` evita el paso de mapeo.
 - RIR en trabajo con peso corporal o lastre; RPE en el resto. Movilidad y core suelen ir solo con reps o tiempo.
+
+## Plantillas y guías
+
+El catálogo incluye 17 plantillas importables. Cada archivo de `src/plan-templates/` lleva
+`plan.guia_id`, un identificador opcional que vincula la plantilla con las secciones de rutina,
+calentamiento y alternativas de `src/plan-guides/catalogo.json`. Se conserva al importar y exportar.
+La guía se abre desde el detalle del plan y durante una sesión; volver mantiene la sesión en curso.
+Para reemplazar un ejercicio, se consulta la alternativa y se usa «Cambiar ejercicio» en la sesión.
+
+Los campos numéricos de una serie arrancan en el mínimo del rango indicado; el rango completo,
+el trabajo por lado, los descansos y las indicaciones se conservan en `notas`. Las prescripciones
+RPT llevan un objetivo diferente por serie. En los planes de 15 minutos, la fila de registro
+representa las repeticiones acumuladas con rest-pause, no una serie continua de 30 repeticiones.

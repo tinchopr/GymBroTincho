@@ -1,0 +1,205 @@
+{
+  "formato": "plan-gym/v1",
+  "plan": {
+    "nombre": "Intermedio · 3 días 15 min",
+    "guia_id": "intermedio-3-dias-15min",
+    "objetivo": "Consultá calentamiento y alternativas desde la guía del plan. Los rangos completos están en las notas; los campos de registro arrancan en el mínimo del rango."
+  },
+  "dias": [
+    {
+      "nombre": "Día 1",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "Press de banca con mancuernas",
+              "grupo": "pecho",
+              "series": [
+                {
+                  "reps": 30
+                }
+              ],
+              "notas": "Variante original: Flat Dumbbell Press. Objetivo: 30. Rest-pause: acumulá el total indicado en tandas, con pausas de 15–20 segundos. Registrá aquí el total. Avoid rounding your shoulders at the top position & letting your shoulders take over, flaring elbows, and not moving through a full range of motion."
+            }
+          ]
+        },
+        {
+          "orden": 2,
+          "ejercicios": [
+            {
+              "ejercicio": "Dumbbell Romanian Deadlift",
+              "grupo": "isquiotibiales",
+              "series": [
+                {
+                  "reps": 30
+                }
+              ],
+              "notas": "Objetivo: 30. Rest-pause: acumulá el total indicado en tandas, con pausas de 15–20 segundos. Registrá aquí el total. Avoid rounding your low back, excessive knee bend, excessively arching your neck, and using momentum to lower the weight."
+            }
+          ]
+        },
+        {
+          "orden": 3,
+          "ejercicios": [
+            {
+              "ejercicio": "Dominadas con agarre prono",
+              "grupo": "espalda",
+              "series": [
+                {
+                  "reps": 30
+                }
+              ],
+              "notas": "Variante original: (Weighted) Pull-Ups. Objetivo: 30. Rest-pause: acumulá el total indicado en tandas, con pausas de 15–20 segundos. Registrá aquí el total. Avoid decreasing range of motion and not getting chin over the bar and not coming all the way down to the start position and excessive shoulder rounding at the top position. Total reps depends on your strength level, push until you can't do 1 pull-up in a set. Use regression exercises if necessary."
+            }
+          ]
+        },
+        {
+          "orden": 4,
+          "ejercicios": [
+            {
+              "ejercicio": "Heel Elevated Split Squat",
+              "grupo": "cuadriceps",
+              "series": [
+                {
+                  "reps": 30
+                }
+              ],
+              "notas": "Objetivo: 30/side. Rest-pause: acumulá el total indicado en tandas, con pausas de 15–20 segundos. Registrá aquí el total. Avoid using all of your back leg to push the weight up, knees caving inwards, and excessive arching of low back."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Día 2",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "Quad-Focused Leg Press",
+              "grupo": "cuadriceps",
+              "series": [
+                {
+                  "reps": 30
+                }
+              ],
+              "notas": "Objetivo: 30. Rest-pause: acumulá el total indicado en tandas, con pausas de 15–20 segundos. Registrá aquí el total. Avoid butt coming off the seat and rounding your low back, heels lifting off the pad as the weight lowers, knees caving in, and shortening the range of motion."
+            }
+          ]
+        },
+        {
+          "orden": 2,
+          "ejercicios": [
+            {
+              "ejercicio": "Seated Dumbbell Shoulder Press",
+              "grupo": "hombros",
+              "series": [
+                {
+                  "reps": 30
+                }
+              ],
+              "notas": "Objetivo: 30. Rest-pause: acumulá el total indicado en tandas, con pausas de 15–20 segundos. Registrá aquí el total. Avoid excessively arching lower back, flaring elbows at bottom position, and not moving through a full range of motion."
+            }
+          ]
+        },
+        {
+          "orden": 3,
+          "ejercicios": [
+            {
+              "ejercicio": "Camilla de isquiotibiales sentado",
+              "grupo": "isquiotibiales",
+              "series": [
+                {
+                  "reps": 30
+                }
+              ],
+              "notas": "Variante original: Seated Leg Curls. Objetivo: 30. Rest-pause: acumulá el total indicado en tandas, con pausas de 15–20 segundos. Registrá aquí el total. Avoid arching low back as legs curl the weight up and using momentum by swinging the weight up and down."
+            }
+          ]
+        },
+        {
+          "orden": 4,
+          "ejercicios": [
+            {
+              "ejercicio": "Dumbbell Chest Supported Row (mid/ upper back focused)",
+              "grupo": "espalda",
+              "series": [
+                {
+                  "reps": 30
+                }
+              ],
+              "notas": "Objetivo: 30. Rest-pause: acumulá el total indicado en tandas, con pausas de 15–20 segundos. Registrá aquí el total. Avoid arching your lower back and bending of the forearms as you pull."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Día 3",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "Press inclinado con mancuernas",
+              "grupo": "pecho",
+              "series": [
+                {
+                  "reps": 30
+                }
+              ],
+              "notas": "Variante original: Low Incline Dumbbell Press. Objetivo: 30. Rest-pause: acumulá el total indicado en tandas, con pausas de 15–20 segundos. Registrá aquí el total. Avoid rounding your shoulders at the top position & letting your shoulders take over, flaring elbows, and not moving through a full range of motion."
+            }
+          ]
+        },
+        {
+          "orden": 2,
+          "ejercicios": [
+            {
+              "ejercicio": "Front Foot Elevated Reverse Lunges",
+              "grupo": "cuadriceps",
+              "series": [
+                {
+                  "reps": 30
+                }
+              ],
+              "notas": "Objetivo: 30/side. Rest-pause: acumulá el total indicado en tandas, con pausas de 15–20 segundos. Registrá aquí el total. Avoid using all of your back leg to push the weight up, knees caving inwards, and rounding of low back. Start with your weaker leg (e.g. non-dominant leg)."
+            }
+          ]
+        },
+        {
+          "orden": 3,
+          "ejercicios": [
+            {
+              "ejercicio": "Seated Cable Row (mid/ upper back focused)",
+              "grupo": "espalda",
+              "series": [
+                {
+                  "reps": 30
+                }
+              ],
+              "notas": "Objetivo: 30. Rest-pause: acumulá el total indicado en tandas, con pausas de 15–20 segundos. Registrá aquí el total. Avoid shrugging shoulders up as you pull, leaning excessively back and using momentum to pull the weight back."
+            }
+          ]
+        },
+        {
+          "orden": 4,
+          "ejercicios": [
+            {
+              "ejercicio": "Banded Push-Ups",
+              "grupo": "pecho",
+              "series": [
+                {
+                  "reps": 30
+                }
+              ],
+              "notas": "Objetivo: 30. Rest-pause: acumulá el total indicado en tandas, con pausas de 15–20 segundos. Registrá aquí el total. Avoid excessively arching low back and hips dropping, elbows flaring, and shoulders rounding at the top. If 30 reps total was too easy, continue doing more reps until you reach complete failure and/or use a thicker band."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

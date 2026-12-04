@@ -2,7 +2,8 @@
   "formato": "plan-gym/v1",
   "plan": {
     "nombre": "Abdominales · Intermedio",
-    "objetivo": "Dos sesiones por semana, con al menos un día de descanso entre ellas. Aumentá la carga gradualmente cuando alcances 3 series de 15 con buena técnica."
+    "objetivo": "Dos sesiones por semana, con al menos un día de descanso entre ellas. Aumentá la carga gradualmente cuando alcances 3 series de 15 con buena técnica.",
+    "guia_id": "abdominales-intermedio"
   },
   "dias": [
     {

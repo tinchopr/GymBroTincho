@@ -1,0 +1,405 @@
+{
+  "formato": "plan-gym/v1",
+  "plan": {
+    "nombre": "Intermedio · 3 días 30 min",
+    "guia_id": "intermedio-3-dias-30min",
+    "objetivo": "Consultá calentamiento y alternativas desde la guía del plan. Los rangos completos están en las notas; los campos de registro arrancan en el mínimo del rango."
+  },
+  "dias": [
+    {
+      "nombre": "Día 1",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "Press de banca con barra",
+              "grupo": "pecho",
+              "series": [
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                }
+              ],
+              "notas": "Variante original: Barbell Bench Press. Objetivo: 8-10. Superserie A. Grip slightly outside shoulder-width, keep chest up, lower bar to level of nipples, avoid flaring elbows out."
+            },
+            {
+              "ejercicio": "Barbell Row (mid/ upper back focused)",
+              "grupo": "espalda",
+              "series": [
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                }
+              ],
+              "notas": "Objetivo: 8-10. Superserie A. Grip bar with an overhand and wide shoulder-width grip, push hips back, lean torso forward, pull elbows back behind your body."
+            }
+          ]
+        },
+        {
+          "orden": 2,
+          "ejercicios": [
+            {
+              "ejercicio": "Bulgarian Split Squat (quad focused)",
+              "grupo": "cuadriceps",
+              "series": [
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                }
+              ],
+              "notas": "Objetivo: 8-10 per side. Superserie B. Keep torso upright, drive knee forward, do a set on one leg then rest 1 min then do the other leg."
+            },
+            {
+              "ejercicio": "Vuelos laterales con mancuernas",
+              "grupo": "hombros",
+              "series": [
+                {
+                  "reps": 15
+                },
+                {
+                  "reps": 15
+                },
+                {
+                  "reps": 15
+                }
+              ],
+              "notas": "Variante original: Dumbbell Lateral Raise. Objetivo: 15-20. Superserie B. Lean torso forward slightly, raise arms in scapular plane, avoid using momentum."
+            }
+          ]
+        },
+        {
+          "orden": 3,
+          "ejercicios": [
+            {
+              "ejercicio": "Dumbbell Romanian Deadlift",
+              "grupo": "isquiotibiales",
+              "series": [
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                }
+              ],
+              "notas": "Objetivo: 8-10. Superserie C. Push hips back, slight bend in knees, lower until hands reach level of shins."
+            },
+            {
+              "ejercicio": "Face pull",
+              "grupo": "hombros",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Variante original: Standing Face Pulls. Objetivo: 10. Superserie C. Use double rope attachment if possible, use light weight, perform without Y-raise to make it easier."
+            }
+          ]
+        },
+        {
+          "orden": 4,
+          "ejercicios": [
+            {
+              "ejercicio": "Seated Mid-Chest Cable Fly",
+              "grupo": "pecho",
+              "series": [
+                {
+                  "reps": 30
+                }
+              ],
+              "notas": "Objetivo: 30 total. Rest-pause: acumulá el total indicado en tandas, con pausas de 15–20 segundos. Registrá aquí el total. Avoid straightening arms completely at start and bending arms too much at the end position, avoid rounding shoulders forward at end position."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Día 2",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "Sentadilla con barra",
+              "grupo": "cuadriceps",
+              "series": [
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                }
+              ],
+              "notas": "Variante original: Barbell Back Squat. Objetivo: 8-10. Superserie A. Experiment with foot stance, squat down to at least parallel, elevate heels onto weight plates if needed."
+            },
+            {
+              "ejercicio": "Banded Push-Ups",
+              "grupo": "pecho",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10,
+                  "al_fallo": true
+                },
+                {
+                  "reps": 10,
+                  "al_fallo": true
+                }
+              ],
+              "notas": "Objetivo: 10+ (take the last 2 sets to failure). Superserie A. Wrap band around back, take the last 2 sets to failure, perform close- grip push-ups if band not available."
+            }
+          ]
+        },
+        {
+          "orden": 2,
+          "ejercicios": [
+            {
+              "ejercicio": "Press militar con barra, de pie",
+              "grupo": "hombros",
+              "series": [
+                {
+                  "reps": 6
+                },
+                {
+                  "reps": 6
+                },
+                {
+                  "reps": 6
+                }
+              ],
+              "notas": "Variante original: Standing Barbell Overhead Press. Objetivo: 6-8. Superserie B. Press in straight line up, keep core and glutes engaged, avoid arching back."
+            },
+            {
+              "ejercicio": "Dominadas con agarre prono",
+              "grupo": "espalda",
+              "series": [
+                {
+                  "reps": 6
+                },
+                {
+                  "reps": 6
+                },
+                {
+                  "reps": 6
+                }
+              ],
+              "notas": "Variante original: (Weighted) Pull-Ups. Objetivo: 6-12. Superserie B. Grip outside shoulder-width, pull until chin over bar, use alternative if unable to do 6 reps in a row."
+            }
+          ]
+        },
+        {
+          "orden": 3,
+          "ejercicios": [
+            {
+              "ejercicio": "Camilla de isquiotibiales sentado",
+              "grupo": "isquiotibiales",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Variante original: Seated Leg Curls. Objetivo: 10-15. Superserie C. Keep toes pointed straight up, control the weight, avoid arching lower back."
+            },
+            {
+              "ejercicio": "Plancha RKC",
+              "grupo": "core",
+              "series": [
+                {
+                  "seg": 30
+                },
+                {
+                  "seg": 30
+                },
+                {
+                  "seg": 30
+                }
+              ],
+              "notas": "Variante original: RKC Plank. Objetivo: 30-60s holds. Superserie C. Squeeze glutes, pull elbows down and pull toes up against floor, move elbows higher to progress."
+            }
+          ]
+        },
+        {
+          "orden": 4,
+          "ejercicios": [
+            {
+              "ejercicio": "Incline Dumbbell Overhead Extensions",
+              "grupo": "triceps",
+              "series": [
+                {
+                  "reps": 30
+                }
+              ],
+              "notas": "Objetivo: 30 total. Rest-pause: acumulá el total indicado en tandas, con pausas de 15–20 segundos. Registrá aquí el total. Avoid excessively swaying elbows back and forth, arching lower back, and not completing reps with full range of motion."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Día 3",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "Peso muerto con barra",
+              "grupo": "isquiotibiales",
+              "series": [
+                {
+                  "reps": 6
+                },
+                {
+                  "reps": 6
+                },
+                {
+                  "reps": 6
+                }
+              ],
+              "notas": "Variante original: Barbell Deadlift. Objetivo: 6-8. Superserie A. Hip-width stance, grip outside knees, keep head/back/hips in straight line."
+            },
+            {
+              "ejercicio": "Face pull",
+              "grupo": "hombros",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Variante original: Standing Face Pulls. Objetivo: 10. Superserie A. Use double rope attachment if possible, use light weight, perform without Y-raise to make it easier."
+            }
+          ]
+        },
+        {
+          "orden": 2,
+          "ejercicios": [
+            {
+              "ejercicio": "Press inclinado con mancuernas",
+              "grupo": "pecho",
+              "series": [
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                }
+              ],
+              "notas": "Variante original: Low Incline Dumbbell Press. Objetivo: 8-10. Superserie B. Set bench 1-2 notches up from bottom, keep chest up, avoid flaring elbows out."
+            },
+            {
+              "ejercicio": "Dumbbell Chest Supported Row (mid/ upper back focused)",
+              "grupo": "espalda",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Objetivo: 10-12. Superserie B. Set bench 2 notches up from bottom, angle elbows out, squeeze shoulder blades together."
+            }
+          ]
+        },
+        {
+          "orden": 3,
+          "ejercicios": [
+            {
+              "ejercicio": "Camilla de cuádriceps",
+              "grupo": "cuadriceps",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Variante original: Seated Leg Extensions. Objetivo: 10-15. Superserie C. Pull down on handles, 2 second pause at top position, control weight down."
+            },
+            {
+              "ejercicio": "Standing Weighted Calf Raises (barbell or dumbbell)",
+              "grupo": "gemelos",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Objetivo: 10-15. Superserie C. Feet hip width apart, elevate toes on weight plate, press up on big toes."
+            }
+          ]
+        },
+        {
+          "orden": 4,
+          "ejercicios": [
+            {
+              "ejercicio": "Behind Body Cable Curls",
+              "grupo": "biceps",
+              "series": [
+                {
+                  "reps": 30
+                }
+              ],
+              "notas": "Objetivo: 30 total. Rest-pause: acumulá el total indicado en tandas, con pausas de 15–20 segundos. Registrá aquí el total. Avoid excessively swaying elbows back and forth, shrugging traps as you curl, and not completing reps with full range of motion."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

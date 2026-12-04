@@ -2,7 +2,8 @@
   "formato": "plan-gym/v1",
   "plan": {
     "nombre": "Intermedio · 3 días V1",
-    "objetivo": "Cuerpo completo A/B/C, tres veces por semana con al menos un día libre entre sesiones. Hacé movilidad y series progresivas de calentamiento antes del trabajo principal. Calentamiento: cardio suave opcional 5 min; círculos de brazos 5 por sentido, pasadas con banda 5, aperturas con banda 10, rotaciones externas con banda y con peso 10 por lado, balanceos de pierna hacia adelante y laterales 5 por lado, sentadilla profunda 30 s y dead bug 5 por lado. Para el primer ejercicio de tren superior y el primero de tren inferior: 8 reps al 50 %, 3–4 al 70 % y 1–2 al 90 % del peso de trabajo, con descansos de 1, 1 y 2 min respectivamente."
+    "objetivo": "Cuerpo completo A/B/C, tres veces por semana con al menos un día libre entre sesiones. Hacé movilidad y series progresivas de calentamiento antes del trabajo principal. Calentamiento: cardio suave opcional 5 min; círculos de brazos 5 por sentido, pasadas con banda 5, aperturas con banda 10, rotaciones externas con banda y con peso 10 por lado, balanceos de pierna hacia adelante y laterales 5 por lado, sentadilla profunda 30 s y dead bug 5 por lado. Para el primer ejercicio de tren superior y el primero de tren inferior: 8 reps al 50 %, 3–4 al 70 % y 1–2 al 90 % del peso de trabajo, con descansos de 1, 1 y 2 min respectivamente.",
+    "guia_id": "intermedio-3-dias-v1"
   },
   "dias": [
     {

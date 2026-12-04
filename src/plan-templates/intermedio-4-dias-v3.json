@@ -1,0 +1,589 @@
+{
+  "formato": "plan-gym/v1",
+  "plan": {
+    "nombre": "Intermedio · 4 días V3",
+    "guia_id": "intermedio-4-dias-v3",
+    "objetivo": "Consultá calentamiento y alternativas desde la guía del plan. Los rangos completos están en las notas; los campos de registro arrancan en el mínimo del rango."
+  },
+  "dias": [
+    {
+      "nombre": "Día 1",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "Press inclinado con mancuernas",
+              "grupo": "pecho",
+              "series": [
+                {
+                  "reps": 6
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Variante original: Low Incline Dumbbell Press. Objetivo: RPT: 6-8, 8-10, 10-12. Descanso: 2-3 min. Lighten weight by 10% each set, set bench 1-2 notches up from bottom, avoid flaring elbows out."
+            }
+          ]
+        },
+        {
+          "orden": 2,
+          "ejercicios": [
+            {
+              "ejercicio": "Jalón al pecho con agarre prono",
+              "grupo": "espalda",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Variante original: Lat Pulldown. Objetivo: 10-12. Descanso: 2 min. Grip outside shoulder width, lean back slightly, pull bar to just under chin."
+            }
+          ]
+        },
+        {
+          "orden": 3,
+          "ejercicios": [
+            {
+              "ejercicio": "Standing Dumbbell Shoulder Press",
+              "grupo": "hombros",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Objetivo: 10-15. Descanso: 2 min. Use lighter weight, keep core braced, squeeze glutes, avoid arching back."
+            }
+          ]
+        },
+        {
+          "orden": 4,
+          "ejercicios": [
+            {
+              "ejercicio": "Seated Cable Row (mid/ upper back focused)",
+              "grupo": "espalda",
+              "series": [
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                }
+              ],
+              "notas": "Objetivo: 8-10. Descanso: 1.5-2 min. Use wide grip handle if possible, angle elbows out, squeeze shoulder-blades together."
+            }
+          ]
+        },
+        {
+          "orden": 5,
+          "ejercicios": [
+            {
+              "ejercicio": "Seated Mid-Chest Cable Fly",
+              "grupo": "pecho",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Objetivo: 10-12. Descanso: 1.5-2 min. Pause for 1 second at end position"
+            }
+          ]
+        },
+        {
+          "orden": 6,
+          "ejercicios": [
+            {
+              "ejercicio": "Behind Body Cable Curls",
+              "grupo": "biceps",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Objetivo: 10-12. Superserie A. Perform behind body cable curls, rest 1 minute, perform cable lateral raises, rest 1 minute, then repeat for a total of 3 times."
+            },
+            {
+              "ejercicio": "Vuelos laterales en polea",
+              "grupo": "hombros",
+              "series": [
+                {
+                  "reps": 15
+                },
+                {
+                  "reps": 15
+                },
+                {
+                  "reps": 15
+                }
+              ],
+              "notas": "Variante original: Cable Lateral Raise. Objetivo: 15-20. Superserie A."
+            }
+          ]
+        },
+        {
+          "orden": 7,
+          "ejercicios": [
+            {
+              "ejercicio": "Face pull",
+              "grupo": "hombros",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Variante original: Standing Face Pulls. Objetivo: 10. Descanso: 1 min. Use double rope attachment if possible, use light weight, perform without Y-raise to make it easier."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Día 2",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "Quad-Focused Leg Press",
+              "grupo": "cuadriceps",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Objetivo: 10-12. Descanso: 2-3 min. Use low foot stance, let knees drive forward over toes, avoid raising heels up."
+            }
+          ]
+        },
+        {
+          "orden": 2,
+          "ejercicios": [
+            {
+              "ejercicio": "Heel Elevated Split Squat",
+              "grupo": "cuadriceps",
+              "series": [
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                }
+              ],
+              "notas": "Objetivo: 8-10 per leg. Descanso: 1 min per leg. Elevate heel of front foot on a weight plate, do a set on one leg then rest 1 min then do the other leg."
+            }
+          ]
+        },
+        {
+          "orden": 3,
+          "ejercicios": [
+            {
+              "ejercicio": "Camilla de isquiotibiales sentado",
+              "grupo": "isquiotibiales",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Variante original: Seated Leg Curls. Objetivo: 10-15. Superserie A. Perform seated leg curls, rest 1 minute, perform leg extensions, rest 1 minute, then repeat for a total of 3 times."
+            },
+            {
+              "ejercicio": "Camilla de cuádriceps",
+              "grupo": "cuadriceps",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Variante original: Seated Leg Extensions. Objetivo: 10-15. Superserie A."
+            }
+          ]
+        },
+        {
+          "orden": 4,
+          "ejercicios": [
+            {
+              "ejercicio": "Toes-Elevated Smith Machine Calf Raises",
+              "grupo": "gemelos",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Objetivo: 10-15. Descanso: 1.5 min. Feet hip width apart, elevate toes on weight plate, press up on big toes."
+            }
+          ]
+        },
+        {
+          "orden": 5,
+          "ejercicios": [
+            {
+              "ejercicio": "Dead Bug",
+              "grupo": "core",
+              "series": [
+                {
+                  "reps": 5
+                },
+                {
+                  "reps": 5
+                }
+              ],
+              "notas": "Objetivo: 5 per side. Descanso: 1 min. Keep lower back flat on ground, extend opposite arm and leg out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Día 3",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "Incline Machine Chest Press",
+              "grupo": "pecho",
+              "series": [
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                }
+              ],
+              "notas": "Objetivo: 8-10. Descanso: 2 min. Grip just outside shoulder- width, tuck elbows at 45 degree angle, keep chest up and out."
+            }
+          ]
+        },
+        {
+          "orden": 2,
+          "ejercicios": [
+            {
+              "ejercicio": "Lat Focused Cable Row",
+              "grupo": "espalda",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Objetivo: 10-12. Descanso: 2 min. Lean torso forward slightly, pull elbows down, keep elbows tight to sides."
+            }
+          ]
+        },
+        {
+          "orden": 3,
+          "ejercicios": [
+            {
+              "ejercicio": "Press de banca con mancuernas",
+              "grupo": "pecho",
+              "series": [
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                }
+              ],
+              "notas": "Variante original: Flat Dumbbell Press. Objetivo: 8-10. Descanso: 2 min. Keep chest up, avoid flaring elbows out, control the weight up and down."
+            }
+          ]
+        },
+        {
+          "orden": 4,
+          "ejercicios": [
+            {
+              "ejercicio": "Chest Supported Dumbbell Rear Delt Row",
+              "grupo": "hombros",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Objetivo: 10-15. Descanso: 1.5-2 min. Set bench 2 notches up from bottom, use light weight, pull elbows back at 45 degree angle."
+            }
+          ]
+        },
+        {
+          "orden": 5,
+          "ejercicios": [
+            {
+              "ejercicio": "Vuelos laterales con mancuernas",
+              "grupo": "hombros",
+              "series": [
+                {
+                  "reps": 15
+                },
+                {
+                  "reps": 15
+                },
+                {
+                  "reps": 15
+                }
+              ],
+              "notas": "Variante original: Dumbbell Lateral Raise. Objetivo: 15-20. Descanso: 1.5-2 min. Lean torso forward slightly, raise arms in scapular plane, avoid using momentum."
+            }
+          ]
+        },
+        {
+          "orden": 6,
+          "ejercicios": [
+            {
+              "ejercicio": "Rope Cable Curls (neutral grip)",
+              "grupo": "biceps",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Objetivo: 10-15. Superserie A. Perform rope cable curls with a neutral grip, rest 1 minute, perform overhead rope extensions, rest 1 minute, then repeat for a total of 3 times."
+            },
+            {
+              "ejercicio": "Overhead Rope Extensions",
+              "grupo": "triceps",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Objetivo: 10-15. Superserie A."
+            }
+          ]
+        },
+        {
+          "orden": 7,
+          "ejercicios": [
+            {
+              "ejercicio": "Face pull",
+              "grupo": "hombros",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Variante original: Standing Face Pulls. Objetivo: 10. Descanso: 1 min. Use double rope attachment if possible, use light weight, perform without Y-raise to make it easier."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Día 4",
+      "bloques": [
+        {
+          "orden": 1,
+          "ejercicios": [
+            {
+              "ejercicio": "Dumbbell Romanian Deadlift",
+              "grupo": "isquiotibiales",
+              "series": [
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                }
+              ],
+              "notas": "Objetivo: 8-10. Descanso: 2-3 min. Push hips back, slight bend in knees, lower until hands reach level of shins."
+            }
+          ]
+        },
+        {
+          "orden": 2,
+          "ejercicios": [
+            {
+              "ejercicio": "Weighted Step Ups (*knee friendly)",
+              "grupo": "cuadriceps",
+              "series": [
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                },
+                {
+                  "reps": 8
+                }
+              ],
+              "notas": "Objetivo: 8-10 per leg. Descanso: 2 min. Step up on bench, press through heels, alternate legs each rep."
+            }
+          ]
+        },
+        {
+          "orden": 3,
+          "ejercicios": [
+            {
+              "ejercicio": "(Weighted) Single Leg Hip Thrusts",
+              "grupo": "gluteo",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Objetivo: 10-15 per leg. Descanso: 30s per leg. Upper back on bench, keep 1 leg up in air, place dumbbell over hip of working leg."
+            }
+          ]
+        },
+        {
+          "orden": 4,
+          "ejercicios": [
+            {
+              "ejercicio": "Camilla de isquiotibiales sentado",
+              "grupo": "isquiotibiales",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Variante original: Seated Leg Curls. Objetivo: 10-15. Descanso: 1.5-2 min. Keep toes pointed straight up, control the weight, avoid arching lower back."
+            }
+          ]
+        },
+        {
+          "orden": 5,
+          "ejercicios": [
+            {
+              "ejercicio": "Seated Weighted Calf Raise",
+              "grupo": "gemelos",
+              "series": [
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                },
+                {
+                  "reps": 10
+                }
+              ],
+              "notas": "Objetivo: 10-15. Superserie A. Perform seated weighted calf raise, rest 1 minute, perform bird dog, rest 1 minute, then repeat for a total of 3 times."
+            },
+            {
+              "ejercicio": "Bird Dog",
+              "grupo": "core",
+              "series": [
+                {
+                  "reps": 5
+                },
+                {
+                  "reps": 5
+                },
+                {
+                  "reps": 5
+                }
+              ],
+              "notas": "Objetivo: 5 per side. Superserie A."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
