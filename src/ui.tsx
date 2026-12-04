@@ -107,19 +107,21 @@ type Confirmar = (p: Pregunta) => Promise<boolean>
 /** Pregunta con dos acciones además de cancelar. Devuelve cuál se eligió, o null si se canceló. */
 interface Eleccion { titulo: string; texto?: string; ok: string; otro: string; cancelar?: string }
 type Elegir = (p: Eleccion) => Promise<'ok' | 'otro' | null>
-const DlgCtx = createContext<{ confirmar: Confirmar; elegir: Elegir; avisar: (t: string) => void }>({ confirmar: async () => false, elegir: async () => null, avisar: () => {} })
+interface AccionAviso { texto: string; ejecutar: () => void }
+type Avisar = (texto: string, accion?: AccionAviso) => void
+const DlgCtx = createContext<{ confirmar: Confirmar; elegir: Elegir; avisar: Avisar }>({ confirmar: async () => false, elegir: async () => null, avisar: () => {} })
 export const useDialogos = () => useContext(DlgCtx)
 
 export function Dialogos({ children }: { children: ReactNode }) {
   const [preg, setPreg] = useState<(Pregunta & { otro?: string; cancelar?: string; res: (v: 'ok' | 'otro' | null) => void }) | null>(null)
-  const [toast, setToast] = useState<string | null>(null)
+  const [toast, setToast] = useState<{ texto: string; accion?: AccionAviso } | null>(null)
   const t = useRef<number>()
   const confirmar = useCallback<Confirmar>((p) => new Promise((res) => setPreg({ ...p, res: (v) => res(v === 'ok') })), [])
   const elegir = useCallback<Elegir>((p) => new Promise((res) => setPreg({ ...p, res })), [])
-  const avisar = useCallback((txt: string) => {
-    setToast(txt)
+  const avisar = useCallback<Avisar>((texto, accion) => {
+    setToast({ texto, accion })
     window.clearTimeout(t.current)
-    t.current = window.setTimeout(() => setToast(null), 3200)
+    if (!accion) t.current = window.setTimeout(() => setToast(null), 3200)
   }, [])
   const cerrar = (v: 'ok' | 'otro' | null) => { preg?.res(v); setPreg(null) }
   const valor = useMemo(() => ({ confirmar, elegir, avisar }), [confirmar, elegir, avisar])
@@ -147,7 +149,13 @@ export function Dialogos({ children }: { children: ReactNode }) {
           </div>
         </div>
       )}
-      {toast && <div className="toast" role="status">{toast}</div>}
+      {toast && <div className="toast" role="status">
+        {toast.texto}
+        {toast.accion && <div className="toast-actions">
+          <button className="toast-link" onClick={() => { setToast(null); toast.accion!.ejecutar() }}>{toast.accion.texto}</button>
+          <button className="toast-link" aria-label="Cerrar aviso" onClick={() => setToast(null)}>Cerrar</button>
+        </div>}
+      </div>}
     </DlgCtx.Provider>
   )
 }

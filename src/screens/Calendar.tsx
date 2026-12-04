@@ -29,7 +29,12 @@ export function CalendarScreen() {
   const mover = (d: number) => setMes(({ y, m }) => { const n = new Date(y, m + d, 1); return { y: n.getFullYear(), m: n.getMonth() } })
   const r = porDia.get(sel)
   const cargarGym = async () => {
-    if (await sesionEnCurso()) { avisar('Tenés una sesión en curso. Terminala o descartala antes de cargar otra.'); return }
+    if (await sesionEnCurso()) {
+      avisar('Tenés una sesión en curso. Terminala o descartala antes de cargar otra.', {
+        texto: 'Ir a terminar sesión', ejecutar: () => nav.ir({ v: 'cerrar' }),
+      })
+      return
+    }
     setElegir(true)
   }
   const empezarRetro = async (diaId: number | null) => {
