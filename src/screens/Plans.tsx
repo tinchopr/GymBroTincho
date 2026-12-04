@@ -5,6 +5,9 @@ import { alinearArriba, bajarConEnter, Chevron, Chips, Desplegable, Picker, Shee
 import { AYUDA_TEC, etiqueta, plural, GRUPOS, guardarArchivo, NOMBRE_TEC, numES, pesoDesdeTexto, pesoTxt, resumenSets, rotuloPeso, setValido, slugify } from '../lib'
 import { activarPlan, borrarPlan, duplicarDia, reordenarDias } from '../actions'
 import { EJEMPLO_PLAN, exportarPlan, guardarPlan, leerPlan, pedidoParaIA, type ImpPlan, type Resolucion } from '../plan'
+import intermedio3Dias from '../plan-templates/intermedio-3-dias-v1.json'
+
+const PLANTILLAS = [{ id: 'intermedio-3-dias-v1', nombre: 'Intermedio · 3 días V1', descripcion: 'Tres rutinas de cuerpo completo que rotan en orden A, B y C.', plan: intermedio3Dias }]
 
 export function PlansScreen() {
   const nav = useNav()
@@ -36,6 +39,14 @@ export function PlansScreen() {
           <button className="btn primary grow" onClick={() => nav.ir({ v: 'importar' })}>Importar plan</button>
           <button className="btn grow" onClick={() => void crear()}>Crear plan</button>
         </div>
+        <h2>Catálogo de planes</h2>
+        {PLANTILLAS.map((p) => (
+          <button key={p.id} className="card" onClick={() => nav.ir({ v: 'importar', plantilla: p.id })}>
+            <h3>{p.nombre}</h3>
+            <div className="small muted" style={{ marginTop: 4 }}>{p.descripcion}</div>
+            <div className="xsmall muted" style={{ marginTop: 4 }}>Revisá los ejercicios antes de agregarlo a tus planes.</div>
+          </button>
+        ))}
       </div>
     </>
   )
@@ -329,7 +340,7 @@ export function PlanDayScreen({ id }: { id: number }) {
 }
 
 // ------------------------------------------------------------------ importar
-export function ImportScreen() {
+export function ImportScreen({ plantillaId }: { plantillaId?: string }) {
   const nav = useNav()
   const { avisar } = useDialogos()
   const ejercicios = useLiveQuery(() => db.exercises.toArray(), [])
@@ -350,6 +361,7 @@ export function ImportScreen() {
   const [confirmados, setConfirmados] = useState<Set<string>>(new Set())
   const confirmar = (clave: string, si: boolean) => setConfirmados((c) => { const n = new Set(c); if (si) n.add(clave); else n.delete(clave); return n })
   const file = useRef<HTMLInputElement>(null)
+  const plantillaLeida = useRef<string | null>(null)
   const mapa = useMemo(() => new Map((ejercicios ?? []).map((e) => [e.id!, e])), [ejercicios])
 
   const leer = (t: string) => {
@@ -360,6 +372,12 @@ export function ImportScreen() {
     setConfirmados(new Set())
     setRes(m); setImp(r)
   }
+  useEffect(() => {
+    const plantilla = PLANTILLAS.find((p) => p.id === plantillaId)
+    if (!plantilla || !ejercicios || plantillaLeida.current === plantilla.id) return
+    plantillaLeida.current = plantilla.id
+    leer(JSON.stringify(plantilla.plan))
+  }, [ejercicios, plantillaId])
   // Copia el pedido para el asistente. Si el navegador no deja copiar, lo muestra para copiarlo a mano.
   const copiarPedido = async (para: 'crear' | 'convertir') => {
     const t = pedidoParaIA(ejercicios ?? [], para)
@@ -400,6 +418,8 @@ export function ImportScreen() {
   const botonArchivo = (principal: boolean) => (
     <button className={`btn block${principal ? ' primary lg' : ''}`} style={{ marginTop: 12 }} onClick={() => file.current?.click()}>Elegir archivo</button>
   )
+
+  if (!imp && plantillaId && !ejercicios) return <><TopBar titulo="Importar plan" atras /><div className="main sin-tabs"><div className="empty">Cargando plantilla…</div></div></>
 
   if (!imp) return (
     <>
@@ -500,6 +520,7 @@ export function ImportScreen() {
               <label className="f" style={{ marginTop: 0 }} htmlFor="in">Nombre del plan</label>
               <input id="in" value={imp.nombre} onChange={(e) => setImp({ ...imp, nombre: e.target.value })} />
               <div className="small muted" style={{ marginTop: 8 }}>{imp.dias.length} {imp.dias.length === 1 ? 'día' : 'días'} · {nEj} ejercicios · {imp.resueltos.size - imp.desconocidos.length} reconocidos del catálogo</div>
+              {imp.objetivo && <div className="small muted" style={{ marginTop: 6 }}>{imp.objetivo}</div>}
             </div>
 
             {imp.desconocidos.length > 0 && (
@@ -557,7 +578,7 @@ export function ImportScreen() {
                       const id = imp.resueltos.get(e.clave)
                       const r = res.get(e.clave)
                       const nombre = id != null ? mapa.get(id)?.nombre : r?.tipo === 'vincular' ? mapa.get(r.id)?.nombre : r?.nombre
-                      return <div key={j} className="xsmall"><b>{nombre ?? e.original}</b> <span className="muted mono">{resumenSets(e.series)}</span></div>
+                      return <div key={j} className="xsmall"><b>{nombre ?? e.original}</b> <span className="muted mono">{resumenSets(e.series)}</span>{e.notas && <div className="muted">{e.notas}</div>}</div>
                     })}
                   </div>
                 ))}

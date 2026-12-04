@@ -10,7 +10,7 @@ export type Vista =
   | { v: 'wellness'; diaId: number | null }
   | { v: 'sesion' } | { v: 'cerrar' }
   | { v: 'sesionDetalle'; id: number }
-  | { v: 'plan'; id: number } | { v: 'planDia'; id: number } | { v: 'importar' }
+  | { v: 'plan'; id: number } | { v: 'planDia'; id: number } | { v: 'importar'; plantilla?: string }
   | { v: 'ejercicio'; id: number } | { v: 'ejercicioForm'; id: number | null }
   | { v: 'actividad'; id: number | null; fecha: string }
   | { v: 'ajustes' }

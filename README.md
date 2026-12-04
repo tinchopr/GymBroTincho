@@ -33,3 +33,4 @@ de dominio público.
 | `docs/DEPLOY.md` | Cómo publicarla en un hosting propio |
 | `docs/formato-plan-gym.md` | Formato del archivo de plan importable |
 | `data/` | Catálogo en JSON (para pedirle planes nuevos a Claude) |
+| `src/plan-templates/` | Plantillas de planes disponibles en el catálogo de la app |

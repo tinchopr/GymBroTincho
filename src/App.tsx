@@ -92,7 +92,7 @@ export default function App() {
       case 'sesionDetalle': return <SessionDetailScreen key={vista.id} id={vista.id} />
       case 'plan': return <PlanScreen key={vista.id} id={vista.id} />
       case 'planDia': return <PlanDayScreen key={vista.id} id={vista.id} />
-      case 'importar': return <ImportScreen />
+      case 'importar': return <ImportScreen plantillaId={vista.plantilla} />
       case 'ejercicio': return <ExerciseScreen key={vista.id} id={vista.id} />
       case 'ejercicioForm': return <ExerciseFormScreen id={vista.id} />
       case 'actividad': return <ActivityScreen id={vista.id} fecha={vista.fecha} settings={settings} />
