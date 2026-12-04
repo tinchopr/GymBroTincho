@@ -6,8 +6,12 @@ import { AYUDA_TEC, etiqueta, plural, GRUPOS, guardarArchivo, NOMBRE_TEC, numES,
 import { activarPlan, borrarPlan, duplicarDia, reordenarDias } from '../actions'
 import { EJEMPLO_PLAN, exportarPlan, guardarPlan, leerPlan, pedidoParaIA, type ImpPlan, type Resolucion } from '../plan'
 import intermedio3Dias from '../plan-templates/intermedio-3-dias-v1.json'
+import abdominales from '../plan-templates/abdominales-intermedio.json'
 
-const PLANTILLAS = [{ id: 'intermedio-3-dias-v1', nombre: 'Intermedio · 3 días V1', descripcion: 'Tres rutinas de cuerpo completo que rotan en orden A, B y C.', plan: intermedio3Dias }]
+const PLANTILLAS = [
+  { id: 'intermedio-3-dias-v1', nombre: 'Intermedio · 3 días V1', descripcion: 'Tres rutinas de cuerpo completo que rotan en orden A, B y C.', plan: intermedio3Dias },
+  { id: 'abdominales-intermedio', nombre: 'Abdominales · Intermedio', descripcion: 'Dos sesiones complementarias para abdominales.', plan: abdominales },
+]
 
 export function PlansScreen() {
   const nav = useNav()
